@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Dumaguete Slow Trip</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Dumaguete Slow Trip</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap">
 <style>
@@ -8,6 +8,7 @@
   --bg:#F3F5EC; --surface:#FFFFFF; --fg:#1F2A1A; --muted:#55634A; --line:#D5DCC4;
   --brand:#3F5E2A; --brand-ink:#FFFFFF; --accent:#B8C94A; --accent-ink:#1F2A0E;
   --free-bg:#E6EDD6;
+  --c-food:#2F5B22; --c-food-ink:#FFFFFF; --c-cafe:#86A63A; --c-cafe-ink:#14200A; --c-bar:#1D4A3A; --c-bar-ink:#FFFFFF; --c-street:#A8C84A; --c-street-ink:#14200A; --c-gallery:#3C7A3E; --c-gallery-ink:#FFFFFF; --c-space:#5E9E5A; --c-space-ink:#10200E; --c-shop:#C4D68A; --c-shop-ink:#14200A; --c-museum:#4C6B34; --c-museum-ink:#FFFFFF; --c-music:#247A5C; --c-music-ink:#FFFFFF; --c-park:#8FC4A0; --c-park-ink:#10200E;
   --font-display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
   --font-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
@@ -15,13 +16,13 @@
   :root:not([data-theme="light"]){
     --bg:#12180F; --surface:#1A2316; --fg:#E8EEDC; --muted:#A5B394; --line:#2F3C27;
     --brand:#A8C96B; --brand-ink:#12200A; --accent:#C9D86A; --accent-ink:#1F2A0E;
-    --free-bg:#222E1B; color-scheme:dark;
+    --free-bg:#222E1B; --c-food:#7FBF6A; --c-food-ink:#10190C; --c-cafe:#B7D06A; --c-cafe-ink:#10190C; --c-bar:#4FA88A; --c-bar-ink:#10190C; --c-street:#D2E67A; --c-street-ink:#10190C; --c-gallery:#6BBF74; --c-gallery-ink:#10190C; --c-space:#9AD39A; --c-space-ink:#10190C; --c-shop:#E0EBB0; --c-shop-ink:#10190C; --c-museum:#8FB574; --c-museum-ink:#10190C; --c-music:#4FC1A0; --c-music-ink:#10190C; --c-park:#B8E0C6; --c-park-ink:#10190C; color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
   --bg:#12180F; --surface:#1A2316; --fg:#E8EEDC; --muted:#A5B394; --line:#2F3C27;
   --brand:#A8C96B; --brand-ink:#12200A; --accent:#C9D86A; --accent-ink:#1F2A0E;
-  --free-bg:#222E1B; color-scheme:dark;
+  --free-bg:#222E1B; --c-food:#7FBF6A; --c-food-ink:#10190C; --c-cafe:#B7D06A; --c-cafe-ink:#10190C; --c-bar:#4FA88A; --c-bar-ink:#10190C; --c-street:#D2E67A; --c-street-ink:#10190C; --c-gallery:#6BBF74; --c-gallery-ink:#10190C; --c-space:#9AD39A; --c-space-ink:#10190C; --c-shop:#E0EBB0; --c-shop-ink:#10190C; --c-museum:#8FB574; --c-museum-ink:#10190C; --c-music:#4FC1A0; --c-music-ink:#10190C; --c-park:#B8E0C6; --c-park-ink:#10190C; color-scheme:dark;
 }
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:16px;line-height:1.6;margin:0}
@@ -72,6 +73,12 @@ li{margin-bottom:.25rem}
 .note{border-left:4px solid var(--brand);background:var(--free-bg);border-radius:0 8px 8px 0;padding:.7rem .9rem;margin:1rem 0;font-size:.95rem;max-width:44rem}
 .note b{display:block;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);margin-bottom:.15rem}
 
+.hours{list-style:none;padding:0;margin:.5rem 0 1rem;max-width:44rem;border-top:1px solid var(--line)}
+.hours li{display:grid;grid-template-columns:minmax(8rem,12rem) 1fr;gap:.1rem 1.25rem;padding:.5rem .25rem;margin:0;border-bottom:1px solid var(--line);font-size:.95rem}
+.hours .n{font-weight:600;min-width:0}
+.hours .v{min-width:0;font-variant-numeric:tabular-nums}
+@media (max-width:540px){.hours li{grid-template-columns:1fr}}
+
 .checks{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.4rem 1.5rem}
 .checks label{display:flex;gap:.6rem;align-items:flex-start;cursor:pointer;min-width:0}
 .checks input,.todo input{margin-top:.3rem;width:1.05rem;height:1.05rem;accent-color:var(--brand);flex:none}
@@ -90,20 +97,48 @@ footer{padding-block:2rem 3rem;color:var(--muted);font-size:.9rem}
 footer ul{list-style:none;padding:0}
 footer li{margin-bottom:.35rem}
 @media (prefers-reduced-motion:no-preference){.chips a,.glance a{transition:background .15s,border-color .15s}}
+
+.tags{display:flex;flex-wrap:wrap;gap:.3rem;margin:.1rem 0 .45rem;max-width:none}
+.tag{display:inline-block;font-size:.72rem;font-weight:600;letter-spacing:.02em;line-height:1.5;padding:.1rem .6rem;border-radius:999px;color:var(--fg);background:var(--free-bg)}
+.go{display:block;font-size:.88rem;color:var(--muted);margin-top:.2rem}
+.legend{display:flex;flex-wrap:wrap;gap:.5rem;margin:.75rem 0 .5rem}
+.legend button{font:inherit;font-size:.85rem;font-weight:600;line-height:1.4;border:2px solid transparent;border-radius:999px;padding:.3rem .85rem;cursor:pointer}
+.legend button[aria-pressed="true"]{outline:3px solid var(--fg);outline-offset:2px}
+.legend button.clear{background:transparent;color:var(--brand);border-color:var(--brand)}
+#filter-status{font-size:.9rem;color:var(--muted);margin:0 0 .5rem}
+.dim{opacity:.2}
+.zones,.dirlist{list-style:none;padding:0;margin:.5rem 0 1rem;border-top:1px solid var(--line)}
+.zones li,.dirlist li{display:grid;grid-template-columns:minmax(9rem,14rem) 1fr;gap:.15rem 1.25rem;padding:.6rem .25rem;margin:0;border-bottom:1px solid var(--line);font-size:.95rem}
+.zones .n,.dirlist .n{font-weight:600;min-width:0}
+.zones .v,.dirlist .v{min-width:0}
+.dirlist .v small{display:block;color:var(--muted);font-size:.85rem}
+.dirlist li.also .n{font-weight:500}
+@media (max-width:540px){.zones li,.dirlist li{grid-template-columns:1fr}}
+.tag[data-c="food"],.legend button[data-c="food"]{background:var(--c-food);color:var(--c-food-ink)}
+.tag[data-c="cafe"],.legend button[data-c="cafe"]{background:var(--c-cafe);color:var(--c-cafe-ink)}
+.tag[data-c="bar"],.legend button[data-c="bar"]{background:var(--c-bar);color:var(--c-bar-ink)}
+.tag[data-c="street"],.legend button[data-c="street"]{background:var(--c-street);color:var(--c-street-ink)}
+.tag[data-c="gallery"],.legend button[data-c="gallery"]{background:var(--c-gallery);color:var(--c-gallery-ink)}
+.tag[data-c="space"],.legend button[data-c="space"]{background:var(--c-space);color:var(--c-space-ink)}
+.tag[data-c="shop"],.legend button[data-c="shop"]{background:var(--c-shop);color:var(--c-shop-ink)}
+.tag[data-c="museum"],.legend button[data-c="museum"]{background:var(--c-museum);color:var(--c-museum-ink)}
+.tag[data-c="music"],.legend button[data-c="music"]{background:var(--c-music);color:var(--c-music-ink)}
+.tag[data-c="park"],.legend button[data-c="park"]{background:var(--c-park);color:var(--c-park-ink)}
 </style>
 
-<header class="hero">
+</head><body><header class="hero">
   <div class="wrap">
     <p class="eyebrow">Dumaguete City, Negros Oriental</p>
     <h1>Dumaguete Slow Trip</h1>
-    <p class="sub">Four days, three nights, food and art, and nothing outside the city. A few planned stops each day, with room left to wander or do nothing.</p>
+    <p class="sub">Five days, four nights, food and art, and nothing outside the city. Day 1 lands on a Saturday, so the art and creative stops come first. Day 4 is a long hotel day with an easy evening, and you leave on Day 5. A few planned stops each day, with room left to wander or do nothing.</p>
     <ul class="facts">
+      <li><b>Dates</b>Saturday 26 to Wednesday 30 December 2026</li>
       <li><b>Stay</b>Plaza Maria Luisa Suites Inn</li>
       <li><b>Pace</b>Relaxed, cultural, food-focused</li>
       <li><b>Boundary</b>City only</li>
     </ul>
     <nav class="chips" aria-label="Jump to a section">
-      <a href="#day-1">Day 1</a><a href="#day-2">Day 2</a><a href="#day-3">Day 3</a><a href="#day-4">Day 4</a><a href="#food">Food list</a><a href="#before">Before you go</a>
+      <a href="#day-1">Day 1</a><a href="#day-2">Day 2</a><a href="#day-3">Day 3</a><a href="#day-4">Day 4</a><a href="#day-5">Day 5</a><a href="#zones">Zones &amp; walking</a><a href="#directory">All places by type</a><a href="#makers">Makers &amp; markets</a><a href="#bars">Evening bars</a><a href="#food">Food list</a><a href="#before">Before you go</a>
     </nav>
   </div>
 </header>
@@ -113,32 +148,116 @@ footer li{margin-bottom:.35rem}
     <h2>The trip at a glance</h2>
     <p class="theme">Pick a few places a day. Skip any of them.</p>
     <ul class="glance">
-      <li><a href="#day-1"><span class="d">Day 1</span><strong>Downtown Dumaguete</strong><span class="h">Cathedral, Belfry, Quezon Park, Rizal Boulevard, street food</span></a></li>
-      <li><a href="#day-2"><span class="d">Day 2</span><strong>Heritage and university arts</strong><span class="h">Silliman, Ariniego Art Gallery, Anthropology Museum, National Museum</span></a></li>
-      <li><a href="#day-3"><span class="d">Day 3</span><strong>Local art and makers</strong><span class="h">Mariyah Gallery, Arts + Design Collective, Art Works-Shop, pizza</span></a></li>
-      <li><a href="#day-4"><span class="d">Day 4</span><strong>Slow morning, pasalubong</strong><span class="h">Breakfast, silvanas, last coffee, departure</span></a></li>
+      <li><a href="#day-1"><span class="d">Day 1 · Sat 26 Dec</span><strong>Art day in Piapi</strong><span class="h">Arts + Design Collective with Libraria, Mr. Saigon and Ritual, Buglas Isla Cafe, La Mensa for dinner</span></a></li>
+      <li><a href="#day-2"><span class="d">Day 2 · Sun 27 Dec</span><strong>Downtown Dumaguete</strong><span class="h">Market breakfast, Cathedral, Belfry, Quezon Park, National Museum, Rizal Boulevard</span></a></li>
+      <li><a href="#day-3"><span class="d">Day 3 · Mon 28 Dec</span><strong>Silliman and Hibbard Avenue</strong><span class="h">Palmitas or Flying Fish breakfast, Silliman, Ariniego, The Henry with Pinspired and Subida, pizza night</span></a></li>
+      <li><a href="#day-4"><span class="d">Day 4 · Tue 29 Dec</span><strong>Hotel day, easy evening</strong><span class="h">Long free time, optional art run south, Arté and Dekada on Rizal Boulevard</span></a></li>
+      <li><a href="#day-5"><span class="d">Day 5 · Wed 30 Dec</span><strong>Pasalubong and departure</strong><span class="h">Breakfast, silvanas, check-out</span></a></li>
     </ul>
-    <p style="margin-top:1.25rem">Have a few planned destinations every day, but leave room for spontaneous discoveries. Don't feel obligated to visit everything.</p>
+    <p style="margin-top:1.25rem">The art day comes first because it falls on a Saturday. The Arts + Design Collective keeps Saturday hours and is closed on Sundays. Stops are grouped by area so you walk within an area and ride a tricycle only between areas. Have a few planned destinations every day, leave room for spontaneous discoveries, and don't feel obligated to visit everything.</p>
+    <h3 id="guide">Category guide</h3>
+    <p>Every place on this page carries one or more of these tags, each in its own shade of green. Tap a category to highlight it everywhere, and tap it again to clear.</p>
+    <div class="legend" role="group" aria-label="Filter by category">
+      <button type="button" data-c="food" aria-pressed="false">Restaurant</button>
+      <button type="button" data-c="cafe" aria-pressed="false">Café &amp; bakery</button>
+      <button type="button" data-c="bar" aria-pressed="false">Bar &amp; nightlife</button>
+      <button type="button" data-c="street" aria-pressed="false">Street food &amp; markets</button>
+      <button type="button" data-c="gallery" aria-pressed="false">Art gallery</button>
+      <button type="button" data-c="space" aria-pressed="false">Art space &amp; workshop</button>
+      <button type="button" data-c="shop" aria-pressed="false">Art shop &amp; souvenirs</button>
+      <button type="button" data-c="museum" aria-pressed="false">Museum &amp; heritage</button>
+      <button type="button" data-c="music" aria-pressed="false">Live music &amp; gigs</button>
+      <button type="button" data-c="park" aria-pressed="false">Park &amp; waterfront</button>
+      <button type="button" class="clear" data-clear="1">Show all</button>
+    </div>
+    <p id="filter-status" aria-live="polite">Showing everything.</p>
   </section>
 
+  <section id="zones">
+    <h2>Zones and walking times</h2>
+    <p class="theme">Places grouped by closeness, nearest first. Walk inside a zone, ride between zones.</p>
+    <p>Only a few distances come from listings, such as Pinspired being 380 m from 32 Hibbard Ave and Rizal Boulevard being about a 5-minute drive from there. The rest are my rough estimates from your map screenshot, so check each leg in Google Maps. A tricycle is the easy fix whenever a walk feels too long or too hot.</p>
+    <ul class="zones">
+      <li><span class="n">A · Downtown and Rizal Boulevard</span><span class="v"><strong>Walk.</strong> Cathedral, Belfry, Quezon Park, National Museum, Dekada and Arté, Qyosko, Sans Rival, Casablanca, Why Not, the public market and Katada Street. Most pairs are 5 to 10 minutes apart on foot. This is your hotel area.</span></li>
+      <li><span class="n">B · Silliman and Hibbard Avenue</span><span class="v"><strong>Short ride, then walk.</strong> About a 5-minute drive from Rizal Boulevard, per a listing. Palmitas and The Flying Fish Hostel (both at 32 Hibbard Ave), The Henry with Pinspired, Subida and Coffee Collective (about 380 m from number 32), Esturya (172 Hibbard Ave), Daddy Don's, Bugtaw (Amigo area, unconfirmed). Silliman's campus and museums are a separate hop: one listing puts the Anthropology Museum 2.1 km from 32 Hibbard Ave, so ride between the avenue and the campus.</span></li>
+      <li><span class="n">C · Piapi, EJ Blanco Drive</span><span class="v"><strong>Ride out, then walk.</strong> Roughly 2 to 3 km north of downtown, about 10 minutes by tricycle. The Arts + Design Collective (58 EJ Blanco Drive) with Libraria, Ritual, Mr. Saigon, Fermentina and the Art Workshop; Buglas Isla Cafe and La Mensa in one building on the same road; Piapi Deli at Hotel Dumaguete. Hayahay and Cafe Racer are nearby on Flores Avenue.</span></li>
+      <li><span class="n">D · West, Larena Drive</span><span class="v"><strong>Ride.</strong> Mariyah Gallery at Bogo Junction, Larena Drive, west of the highway on your map. Roughly 2 km out, about 10 minutes by tricycle. By appointment.</span></li>
+      <li><span class="n">E · South, Jose Romero Road</span><span class="v"><strong>Ride.</strong> Krash Studio and Astras Art Gallery, which your map shows well south of the center. I could not find an address for either. Expect roughly 3 to 4 km and 10 to 15 minutes by tricycle each way, and ask the driver to wait or arrange a ride back.</span></li>
+      <li><span class="n">Outside the city</span><span class="v"><strong>Not scheduled.</strong> Mugna Gallery is listed on the Valencia–Dumaguete Highway in Valencia, and Subida Souvenirs' main shop is also in Valencia, so both fall outside your city-only rule. A 2022 article describes a Subida outlet at The Henry (Zone B), so you can still see its crafts inside the city if that outlet is still open.</span></li>
+    </ul>
+  </section>
+
+
   <section id="day-1">
-    <h2>Day 1 · Downtown Dumaguete</h2>
+    <h2>Day 1 · Saturday 26 December · Art day in Piapi</h2>
+    <p class="theme">Most of Dumaguete's creative spaces on one road. Libraria, Ritual and Mr. Saigon are tenants of the Arts + Design Collective, so they are one stop, not three.</p>
+    <ol class="sched">
+      <li><span class="t">12:00–1:30 PM</span><span class="a">Arrival, lunch and hotel check-in</span></li>
+      <li class="free"><span class="t">1:30–2:30 PM</span><span class="a">Rest and free time. Nap, shower, no agenda.</span></li>
+      <li><span class="t">2:30–4:30 PM</span><span class="a">Arts + Design Collective, 58 EJ Blanco Drive, Piapi. Open Saturday 9 AM to 6 PM. Browse Libraria, have coffee at Mr. Saigon, look into the Art Workshop and the thrift shop.<span class="go">Getting there: tricycle from the hotel, about 10 minutes (estimate).</span></span></li>
+      <li><span class="t">4:30–5:30 PM</span><span class="a">Coffee and cake at Buglas Isla Cafe, on the same road. Or a pastry at Piapi Deli.<span class="go">Getting there: a short walk or a one-minute tricycle along EJ Blanco Drive. Check the map for the gap.</span></span></li>
+      <li class="free"><span class="t">5:30–7:00 PM</span><span class="a">Free time. Ride back to the hotel for a rest, or stay in Piapi, since La Mensa opens at 6 PM and is in the same building as Buglas Isla.</span></li>
+      <li><span class="t">7:00–9:00 PM</span><span class="a">Dinner at La Mensa Italian Chophouse, 2nd floor, EJ Blanco Drive. Open Tuesday to Sunday, 6 to 10 PM.<span class="go">Getting back: tricycle to the hotel, about 10 minutes (estimate).</span></span></li>
+      <li class="free"><span class="t">9:00 PM onwards</span><span class="a">Drinks: a party bar on Rizal Boulevard for Saturday night, a chill bar for something quieter (see Evening bars), or just a stroll</span></li>
+    </ol>
+    <aside class="note"><b>Arriving in the morning?</b>Use the full-day order instead: Mariyah Gallery 9:00 to 10:30 AM, a coffee break, the Arts + Design Collective 11:30 AM to 1:00 PM, lunch at Buglas Isla Cafe, and Art Works-Shop 2:00 to 4:00 PM. Mariyah Gallery is by appointment, so treat it as the swappable stop and the Arts + Design Collective as the day's one fixed anchor.</aside>
+    <h3>What is open on Saturday, 26 December</h3>
+    <ul class="hours">
+      <li><span class="n">Arts + Design Collective</span><span class="v">Saturday 9 AM–6 PM. Closed Sundays.</span></li>
+      <li><span class="n">Art Workshop</span><span class="v">Monday–Saturday 10 AM–6 PM</span></li>
+      <li><span class="n">Fermentina</span><span class="v">Tuesday–Saturday 11 AM–6 PM</span></li>
+      <li><span class="n">Mr. Saigon</span><span class="v">Monday–Friday 9 AM–8 PM, Saturday 9 AM–6 PM</span></li>
+      <li><span class="n">Libraria</span><span class="v">Monday–Saturday 12 NN–6 PM</span></li>
+      <li><span class="n">Ritual</span><span class="v">Listed Monday–Friday 11 AM–6 PM, so likely closed on Saturday</span></li>
+      <li><span class="n">Painting workshops</span><span class="v">Daily 2–6 PM with Susan Canoy, by appointment</span></li>
+      <li><span class="n">La Mensa</span><span class="v">Tuesday–Sunday 6–10 PM (from a food blog, so confirm)</span></li>
+      <li><span class="n">Piapi Deli</span><span class="v">Daily 7 AM–10 PM (listing)</span></li>
+      <li><span class="n">Mariyah Gallery</span><span class="v">By arrangement. Phone (035) 225 1687 per a directory listing.</span></li>
+    </ul>
+    <p>The collective's hours come from its own website and the others from public listings. Saturday 26 December is the day after Christmas, so confirm holiday hours before you go. No exhibit opening, market or workshop dated 26 December had been posted publicly as of 3 December. The venues' Facebook and Instagram pages, listed under Before you go, are where late announcements usually appear.</p>
+    <h3>Art stops</h3>
+    <div class="places">
+<div data-cat="space shop cafe"><h4>Arts + Design Collective Dumaguete (ADCD)</h4><p class="tags"><span class="tag" data-c="space">Art space &amp; workshop · Creative hub in a 1950s house</span><span class="tag" data-c="shop">Art shop &amp; souvenirs</span><span class="tag" data-c="cafe">Café &amp; bakery</span></p><p>58 EJ Blanco Drive, Barangay Piapi. A restored house turned community hub with thrift and vintage clothing, a bookshop, a refillery, a studio, second-floor artist studios and two cafés. It is the place to meet the people behind the local creative community. Allow 90 minutes or more. Phone (035) 541 1543. In past years it has held Saturday pop-ups and weekend workshops, so ask what is on.</p></div>
+<div data-cat="shop"><h4>Libraria (inside ADCD)</h4><p class="tags"><span class="tag" data-c="shop">Art shop &amp; souvenirs · Bookshop</span></p><p>Local authors, indie komiks and postcards, inside the collective. Open Monday to Saturday, 12 NN to 6 PM, so it is open on the 26th.</p></div>
+<div data-cat="cafe space"><h4>Mr. Saigon (inside ADCD)</h4><p class="tags"><span class="tag" data-c="cafe">Café &amp; bakery · Sino-Vietnamese café</span><span class="tag" data-c="space">Art space &amp; workshop</span></p><p>A café where deaf servers take orders with a marker and pad. Open Saturday 9 AM to 6 PM. A good coffee stop between the shops.</p></div>
+<div data-cat="shop"><h4>Ritual (inside ADCD)</h4><p class="tags"><span class="tag" data-c="shop">Art shop &amp; souvenirs · Refillery</span></p><p>A refill shop for household goods, listed Monday to Friday 11 AM to 6 PM, so it is probably closed on Saturday. Check its page if you want to visit.</p></div>
+<div data-cat="space shop"><h4>Art Works-Shop</h4><p class="tags"><span class="tag" data-c="space">Art space &amp; workshop · Art supplies and workshops</span><span class="tag" data-c="shop">Art shop &amp; souvenirs</span></p><p>A local art supply and creative space. Worth checking for materials, workshops, art-related local products and a way into the artist community. I did not find a street address, so check its Facebook page.</p></div>
+<div data-cat="gallery"><h4>Mariyah Gallery</h4><p class="tags"><span class="tag" data-c="gallery">Art gallery · Oldest gallery in the city</span></p><p>Bogo Junction, Larena Drive. Founded in 1992 and described as Dumaguete's first and oldest gallery, with murals, terracotta and wood sculpture. A 2016 Rappler piece describes it as the home of artist siblings Danilo Solesta and Kitty Taniguchi, where visitors are not readily accommodated, so contact them first. Allow 60 to 90 minutes.</p></div>
+    </div>
+    <h3>Other art spaces to consider</h3>
+    <p>Optional extras, not mandatory stops. Pick whichever interests you most.</p>
+    <div class="places">
+<div data-cat="cafe gallery shop"><h4>Adorno Galeria y Cafe</h4><p class="tags"><span class="tag" data-c="cafe">Café &amp; bakery · Café with a boutique gallery</span><span class="tag" data-c="gallery">Art gallery</span><span class="tag" data-c="shop">Art shop &amp; souvenirs</span></p><p>An artsy café with a boutique gallery and souvenir space. Look for locally made crafts, accessories, small gifts, regional products, coffee, pastries and light meals.</p></div>
+<div data-cat="gallery"><h4>Gatxs Art Gallery &amp; Framing Shop</h4><p class="tags"><span class="tag" data-c="gallery">Art gallery · Family-run gallery</span></p><p>6 San Jose St. A family-run gallery and framing shop that supports local artists. One listing marks it temporarily closed, so check before you go.</p></div>
+<div data-cat="gallery"><h4>Olwen Digital Art / Galeria de Arte</h4><p class="tags"><span class="tag" data-c="gallery">Art gallery · Digital art</span></p><p>A listed local gallery with a digital-art focus. Its public exhibition arrangements are less clear, so contact them before making a special trip.</p></div>
+    </div>
+    <p>Pizza night at Daddy Don's is on Day 3 and not tonight, because the day after Christmas is when small restaurants are most likely to be closed. Qyosko on Rizal Boulevard is the fallback if La Mensa is full.</p>
+  </section>
+
+  <section id="day-2">
+    <h2>Day 2 · Sunday 27 December · Downtown Dumaguete</h2>
     <p class="theme">Get acquainted with the city, its heritage, food and waterfront.</p>
     <ol class="sched">
-      <li><span class="t">12:00–2:00 PM</span><span class="a">Arrival, lunch and hotel check-in</span></li>
-      <li class="free"><span class="t">2:00–4:00 PM</span><span class="a">Rest and free time. Nap, shower, no agenda.</span></li>
-      <li><span class="t">4:00–5:00 PM</span><span class="a">Walk around the downtown area</span></li>
-      <li><span class="t">5:00–6:00 PM</span><span class="a">Dumaguete Cathedral, Belfry and Quezon Park, all within a few steps of each other on Perdices Street</span></li>
-      <li><span class="t">6:00–7:00 PM</span><span class="a">Evening on Rizal Boulevard. Stop at Sans Rival Cakes &amp; Pastries (165 San Jose St) for tsokolate and silvanas, seated outside facing the boulevard.</span></li>
-      <li><span class="t">7:00–8:30 PM</span><span class="a">Local street food, then dinner</span></li>
-      <li class="free"><span class="t">8:30 PM onwards</span><span class="a">Free time</span></li>
+      <li><span class="t">Optional, about 6 AM</span><span class="a">Sunrise on Rizal Boulevard, which faces east. Skip it if you'd rather sleep in.</span></li>
+      <li><span class="t">7:00–8:30 AM</span><span class="a">Breakfast at Dumaguete Public Market</span></li>
+      <li class="free"><span class="t">8:30–10:30 AM</span><span class="a">Slow morning. Sunday Masses fill the cathedral, so save it for later.</span></li>
+      <li><span class="t">10:30 AM–12:00 PM</span><span class="a">Dumaguete Cathedral (between services), Belfry and Quezon Park, all within a few steps of each other on Perdices Street</span></li>
+      <li><span class="t">12:00–1:30 PM</span><span class="a">Lunch at Qyosko on Rizal Boulevard</span></li>
+      <li class="free"><span class="t">1:30–3:30 PM</span><span class="a">Hotel rest and free time. Browse the Sunday bazaar at Filinvest Malls Dumaguete if it is running, or stop at Panda Ice Cream at No. 3 Silliman Ave for dessert.</span></li>
+      <li><span class="t">3:30–5:00 PM</span><span class="a">National Museum of the Philippines, Dumaguete</span></li>
+      <li class="free"><span class="t">5:00–6:00 PM</span><span class="a">Free time</span></li>
+      <li><span class="t">6:00–7:00 PM</span><span class="a">Evening on Rizal Boulevard. Stop at Sans Rival Cakes &amp; Pastries (165 San Jose St) for tsokolate and silvanas, seated outside facing the boulevard, then browse the vendor stalls.</span></li>
+      <li><span class="t">7:00–8:30 PM</span><span class="a">Local street food, then dinner at Sans Rival Bistro</span></li>
+      <li class="free"><span class="t">8:30 PM onwards</span><span class="a">Nightcap at a chill bar (see Evening bars), a wander through the Katada Street night market, or free time</span></li>
     </ol>
     <h3>Places to visit</h3>
     <div class="places">
-      <div><h4>St. Catherine of Alexandria Cathedral</h4><p>One of the city's important historical and religious landmarks, with stained-glass windows. One guide suggests going in the morning or near sunset for the light inside.</p></div>
-      <div><h4>Campanario de Dumaguete (Belfry)</h4><p>The old coral-stone bell tower beside the cathedral, built as a lookout against raiders. A must-see when exploring downtown, and an easy photo stop.</p></div>
-      <div><h4>Quezon Park</h4><p>A public park across from the cathedral, free and open all day. Sit, relax and watch everyday Dumaguete life. Students from different schools sometimes perform there on Sundays.</p></div>
-      <div><h4>Rizal Boulevard</h4><p>The waterfront promenade and the city's evening gathering place, lined with cafés, bars and food stalls. Vendors set up around 6 PM, and there is little shade at midday, so late afternoon is the right time.</p></div>
+      <div data-cat="street"><h4>Dumaguete Public Market · painitan</h4><p class="tags"><span class="tag" data-c="street">Street food &amp; markets · Breakfast stalls</span></p><p>A painitan is a traditional breakfast spot for rice cakes, bread and coffee. Try budbud kabog, puto maya with hot chocolate (stalls at the back of the market), sikwate (native hot chocolate) and other kakanin. It is one of the best ways to taste local food culture and not just eat at restaurants.</p></div>
+      <div data-cat="museum"><h4>St. Catherine of Alexandria Cathedral</h4><p class="tags"><span class="tag" data-c="museum">Museum &amp; heritage · Church and heritage</span></p><p>One of the city's important historical and religious landmarks, with stained-glass windows. Check the Mass schedule and go between services, or in the late afternoon for the light inside.</p></div>
+      <div data-cat="museum"><h4>Campanario de Dumaguete (Belfry)</h4><p class="tags"><span class="tag" data-c="museum">Museum &amp; heritage · Coral-stone bell tower</span></p><p>The old coral-stone bell tower beside the cathedral, built as a lookout against raiders. A must-see when exploring downtown, and an easy photo stop.</p></div>
+      <div data-cat="park"><h4>Quezon Park</h4><p class="tags"><span class="tag" data-c="park">Park &amp; waterfront · Free public park</span></p><p>A public park across from the cathedral, free and open all day. Sit, relax and watch everyday Dumaguete life. Students from different schools sometimes perform there on Sundays.</p></div>
+      <div data-cat="museum"><h4>National Museum of the Philippines, Dumaguete</h4><p class="tags"><span class="tag" data-c="museum">Museum &amp; heritage · Natural and cultural heritage</span></p><p>Housed in the historic Old Presidencia, built in 1937. A worthwhile stop for the natural and cultural heritage of Negros Oriental. National museums have reportedly opened daily since 2025.</p></div>
+      <div data-cat="park street bar"><h4>Rizal Boulevard</h4><p class="tags"><span class="tag" data-c="park">Park &amp; waterfront · Waterfront promenade</span><span class="tag" data-c="street">Street food &amp; markets</span><span class="tag" data-c="bar">Bar &amp; nightlife</span></p><p>The waterfront promenade and the city's evening gathering place, lined with cafés, bars and food stalls. Vendors set up around 6 PM, and there is little shade at midday, so late afternoon is the right time.</p></div>
     </div>
     <h3>Food to try</h3>
     <ul>
@@ -146,98 +265,139 @@ footer li{margin-bottom:.35rem}
       <li>Fish balls, squid balls and other local street snacks</li>
       <li>Fresh seafood, if available</li>
       <li><strong>Dinner suggestion: Sans Rival Bistro</strong> (Rizal Blvd corner San Jose St). Try the signature Sans Rival cake and silvanas, and enjoy a proper sit-down meal.</li>
-      <li><strong>Easy alternative: Jo's Chicken Inatô</strong>, walkable from the boulevard and Silliman, for chicken inasal and kinilaw.</li>
     </ul>
-    <aside class="note"><b>Good to know</b>Rizal Boulevard faces east. One local guide says sunrise colors are the better ones there, so on Day 1 treat the boulevard as an evening stroll and not a sunset view. For the sunrise, see Day 3.</aside>
+    <aside class="note"><b>Good to know</b>Rizal Boulevard faces east. One local guide says sunrise colors are the better ones there, so treat the evening visit as a stroll and not a sunset view. If you want the light, take the optional sunrise walk at the start of this day.</aside>
     <p>Don't rush the boulevard. Get some street food, find a place to sit and enjoy the evening.</p>
   </section>
 
-  <section id="day-2">
-    <h2>Day 2 · Heritage, Silliman University and art</h2>
-    <p class="theme">Dumaguete's academic history, museums and university art scene.</p>
+  <section id="day-3">
+    <h2>Day 3 · Monday 28 December · Silliman, Hibbard Avenue and pizza</h2>
+    <p class="theme">The university and its museums in the morning, then the stretch of Hibbard Avenue where The Henry, Pinspired, Subida and the pizza places all sit.</p>
     <ol class="sched">
-      <li><span class="t">7:00–8:30 AM</span><span class="a">Breakfast at Dumaguete Public Market</span></li>
-      <li><span class="t">8:30–9:30 AM</span><span class="a">Explore Silliman University campus</span></li>
+      <li><span class="t">7:30–8:30 AM</span><span class="a">Breakfast at Palmitas Kitchen &amp; Bar (open 7 AM on Mondays), or the set breakfast at The Flying Fish Hostel, which a listing gives as 7 to 10 AM. Both are at 32 Hibbard Ave.<span class="go">Getting there: tricycle from the hotel, a few minutes. Rizal Boulevard is about a 5-minute drive away, per a listing.</span></span></li>
+      <li><span class="t">8:30–9:30 AM</span><span class="a">Explore Silliman University campus<span class="go">Getting there: Silliman Park is listed 220 m from number 32, but the Anthropology Museum is listed 2.1 km away. Take a tricycle to the campus gate you need.</span></span></li>
       <li><span class="t">9:30–11:00 AM</span><span class="a">Ariniego Art Gallery</span></li>
       <li><span class="t">11:00 AM–12:00 PM</span><span class="a">Silliman Anthropology Museum</span></li>
-      <li><span class="t">12:00–1:30 PM</span><span class="a">Lunch at Jo's Chicken Inatô, or Esturya near Silliman</span></li>
-      <li class="free"><span class="t">1:30–3:30 PM</span><span class="a">Hotel rest and free time. Panda Ice Cream at No. 3 Silliman Ave is a local dessert stop if you want one.</span></li>
-      <li><span class="t">3:30–5:00 PM</span><span class="a">National Museum of the Philippines, Dumaguete</span></li>
-      <li class="free"><span class="t">5:00 PM onwards</span><span class="a">Café, boulevard walk, or dinner at Qyosko (Rizal Blvd corner Noblefranca St)</span></li>
+      <li><span class="t">12:00–1:30 PM</span><span class="a">Lunch at Jo's Chicken Inatô</span></li>
+      <li class="free"><span class="t">1:30–3:30 PM</span><span class="a">Hotel rest and free time</span></li>
+      <li><span class="t">3:30–5:30 PM</span><span class="a">The Henry, Hibbard Avenue: Pinspired Art Gallery and gallery shop, the Subida Souvenirs outlet if it is still open, and coffee at Coffee Collective or Café Sans Rival. Bugtaw is the swap if you want a different café.<span class="go">Getting there: tricycle, about 5 minutes, or a walk of roughly 20 minutes (estimate).</span></span></li>
+      <li><span class="t">6:00–8:00 PM</span><span class="a">Pizza dinner at Daddy Don's (tentative match for Papa Don's), or Esturya, which is on the same avenue at 172 Hibbard Ave<span class="go">Getting there: a short tricycle ride along Hibbard Avenue.</span></span></li>
+      <li class="free"><span class="t">8:00 PM onwards</span><span class="a">Optional live music at Daddy Don's, a craft beer at Negrense Microbrewery in The Henry, or free time</span></li>
     </ol>
     <p><em>Museum schedules and university visitor access should be confirmed before you go. If a gallery or museum is closed, use that slot as free time.</em></p>
-    <aside class="note"><b>Keep it light</b>This is the busiest day, with four sights around a long lunch. If it feels full, drop either the Anthropology Museum or the National Museum. Either cut still leaves a good day.</aside>
-    <h3>Morning: local breakfast</h3>
+    <aside class="note"><b>Check first</b>Silliman may be on its Christmas break on 28 December, which can close the campus galleries and museums. If it is, swap this day's morning for the Chinese Bell Church and Pantawan People's Park, and keep the rest.</aside>
+    <h3>Breakfast on Hibbard Avenue</h3>
     <div class="places">
-      <div><h4>Dumaguete Public Market · painitan</h4><p>A painitan is a traditional breakfast spot for rice cakes, bread and coffee. Try budbud kabog, puto maya with hot chocolate (stalls at the back of the market), sikwate (native hot chocolate) and other kakanin. It is one of the best ways to taste local food culture and not just eat at restaurants.</p></div>
+<div data-cat="food cafe"><h4>Palmitas Kitchen &amp; Bar</h4><p class="tags"><span class="tag" data-c="food">Restaurant · Filipino and pastries</span><span class="tag" data-c="cafe">Café &amp; bakery</span></p><p>32 Hibbard Ave, central Bantayan. Open 7 AM to 9 PM Monday to Thursday and to 10 PM Friday and Saturday. Indoor and outdoor seating. A listing says reviewers praise the beef tapa, seafood chowder, pork tocino with eggs and pesto chicken pasta.</p></div>
+<div data-cat="food"><h4>The Flying Fish Hostel</h4><p class="tags"><span class="tag" data-c="food">Restaurant · Hostel restaurant and café</span></p><p>32 Hibbard Ave, the same street number as Palmitas, so they are likely neighbors or one compound. A hotel listing names an on-site restaurant and bar called Nom, a café, and a set breakfast from 7 to 10 AM for PHP 200 per adult. I found no menu, so treat this as a place to eat and check what is served.</p></div>
     </div>
     <h3>Silliman University and its museums</h3>
     <div class="places">
-      <div><h4>Silliman University campus</h4><p>Walk the historic campus for its architecture and greenery. Places of interest are Silliman Hall, Hibbard Hall, the Claire Isabel McGill Luce Auditorium and the Ariniego Art Gallery.</p></div>
-      <div><h4>Ariniego Art Gallery</h4><p>A university art gallery with Filipino artworks and exhibitions, including student and contemporary art. Allow 45 to 60 minutes, depending on what's on display.</p></div>
-      <div><h4>Silliman Anthropology Museum</h4><p>Archaeological and anthropological artifacts from Philippine cultures, in the wooden Silliman Hall (built 1909). One listing gives its hours as 8:30 AM to 4:30 PM and says Saturday is its busiest day.</p></div>
-      <div><h4>National Museum of the Philippines, Dumaguete</h4><p>Housed in the historic Old Presidencia, built in 1937. A worthwhile stop for the natural and cultural heritage of Negros Oriental. National museums have reportedly opened daily since 2025.</p></div>
+<div data-cat="museum park"><h4>Silliman University campus</h4><p class="tags"><span class="tag" data-c="museum">Museum &amp; heritage · Historic campus</span><span class="tag" data-c="park">Park &amp; waterfront</span></p><p>Walk the historic campus for its architecture and greenery. Places of interest are Silliman Hall, Hibbard Hall, the Claire Isabel McGill Luce Auditorium and the Ariniego Art Gallery.</p></div>
+<div data-cat="gallery"><h4>Ariniego Art Gallery</h4><p class="tags"><span class="tag" data-c="gallery">Art gallery · University gallery</span></p><p>A university art gallery with Filipino artworks and exhibitions, including student and contemporary art. Allow 45 to 60 minutes, depending on what is on display.</p></div>
+<div data-cat="museum"><h4>Silliman Anthropology Museum</h4><p class="tags"><span class="tag" data-c="museum">Museum &amp; heritage · Anthropology and archaeology</span></p><p>Archaeological and anthropological artifacts from Philippine cultures, in the wooden Silliman Hall (built 1909). One listing gives its hours as 8:30 AM to 4:30 PM and says Saturday is its busiest day.</p></div>
+<div data-cat="food"><h4>Jo's Chicken Inatô</h4><p class="tags"><span class="tag" data-c="food">Restaurant · Grilled chicken</span></p><p>Grilled chicken, a Dumaguete dining classic, within walking distance of both the boulevard and Silliman.</p></div>
     </div>
-    <h3>Where to eat</h3>
+    <h3>Afternoon at The Henry</h3>
     <div class="places">
-      <div><h4>Jo's Chicken Inatô</h4><p>Grilled chicken, a Dumaguete dining classic, within walking distance of both the boulevard and Silliman.</p></div>
-      <div><h4>Esturya</h4><p>Near Silliman, well reviewed for its truffle pizza and a wide menu if you want something lighter than rice.</p></div>
-      <div><h4>Qyosko</h4><p>Filipino comfort food on Rizal Boulevard, said to buy its seafood fresh each day. Open from about 7 AM to 11 PM.</p></div>
+<div data-cat="food cafe bar"><h4>The Henry Hotel</h4><p class="tags"><span class="tag" data-c="food">Restaurant · Boutique resort with seven venues</span><span class="tag" data-c="cafe">Café &amp; bakery</span><span class="tag" data-c="bar">Bar &amp; nightlife</span></p><p>A 32-room boutique resort on the former South Sea Resort grounds, with restaurants you can visit without staying: Noelle's Brunch Bar, Café Sans Rival, Coffee Collective, Si Señor (Spanish, known for paella), Negrense Microbrewery, Red Kitchen (pasalubong) and The Dining Room (Filipino with modern twists), per a 2022 Inquirer article. Pinspired is the art stop inside the grounds.</p></div>
+<div data-cat="gallery shop"><h4>Pinspired Art Gallery</h4><p class="tags"><span class="tag" data-c="gallery">Art gallery · Contemporary Filipino art</span><span class="tag" data-c="shop">Art shop &amp; souvenirs</span></p><p>Part of The Henry Resort. Contemporary Filipino art, a gallery shop with postcards and original works, open daily 10 AM to 8 PM with free admission. Exhibitions change about every two months.</p></div>
+<div data-cat="shop"><h4>Subida Souvenirs</h4><p class="tags"><span class="tag" data-c="shop">Art shop &amp; souvenirs · Local crafts</span></p><p>A local-crafts souvenir shop whose main shop is in Valencia, outside the city. A 2022 article describes an outlet at The Henry, which is inside the city. Confirm it is still open before you count on it, and skip the Valencia shop.</p></div>
+<div data-cat="cafe food"><h4>Bugtaw Restaurant and Cafe</h4><p class="tags"><span class="tag" data-c="cafe">Café &amp; bakery · World cuisine, hours unconfirmed</span><span class="tag" data-c="food">Restaurant</span></p><p>Listed as world cuisine in the Amigo area. A traveler video calls it a cozy hidden gem. Listed phone 0977 455 3672. Its hours, menu and exact location could not be confirmed, so check its <a href="https://www.facebook.com/Bugtaw-114561667390763/">Facebook page</a> first. If it is closed, use that slot at The Henry.</p></div>
     </div>
-  </section>
-
-  <section id="day-3">
-    <h2>Day 3 · Local art and the creative community</h2>
-    <p class="theme">Independent galleries, creative spaces, local makers and the city's artistic identity. This is the day dedicated to Dumaguete's creative scene.</p>
-    <ol class="sched">
-      <li><span class="t">Optional, about 6 AM</span><span class="a">Sunrise on Rizal Boulevard, which faces east. Skip it if you'd rather sleep in.</span></li>
-      <li><span class="t">8:00–9:00 AM</span><span class="a">Breakfast</span></li>
-      <li><span class="t">9:00–10:30 AM</span><span class="a">Mariyah Gallery</span></li>
-      <li><span class="t">10:30–11:30 AM</span><span class="a">Travel and coffee break</span></li>
-      <li><span class="t">11:30 AM–1:00 PM</span><span class="a">Arts + Design Collective Dumaguete</span></li>
-      <li><span class="t">1:00–2:00 PM</span><span class="a">Lunch</span></li>
-      <li><span class="t">2:00–4:00 PM</span><span class="a">Art Works-Shop and local creative products</span></li>
-      <li class="free"><span class="t">4:00–6:00 PM</span><span class="a">Free time and hotel rest. Hayahay Treehouse in Piapi is an option for sea-breeze drinks.</span></li>
-      <li><span class="t">6:00–8:00 PM</span><span class="a">Pizza dinner at Daddy Don's (tentative match for Papa Don's)</span></li>
-      <li class="free"><span class="t">8:00 PM onwards</span><span class="a">Optional live music or free time</span></li>
-    </ol>
-    <aside class="note"><b>Keep it easy</b>Mariyah Gallery may only open by arrangement, so treat it as the swappable stop. Art Works-Shop is optional. The Arts + Design Collective is the day's one fixed anchor.</aside>
-    <h3>Art stops</h3>
+    <h3>Dinner</h3>
     <div class="places">
-      <div><h4>1 · Mariyah Gallery</h4><p>One of Dumaguete's established art spaces, tied to local artists and the city's art community, with a history of supporting visual artists and cultural activities. Look for paintings and visual art, sculpture and terracotta, local artistic expressions, exhibitions and possible workshops. Allow 60 to 90 minutes. Contact the gallery ahead of time, since exhibitions and visits may not follow conventional daily hours.</p></div>
-      <div><h4>2 · Arts + Design Collective Dumaguete (ADCD)</h4><p>One of the most interesting creative spaces in the city: a restored 1950s-era house turned creative community hub. Discover independent artist studios, local products and crafts, a bookshop, design and creative businesses, a garden café, and food and specialty shops. It is not just a gallery but a place to meet the people behind the local creative community. Allow 60 to 90 minutes, or longer if you like browsing.</p></div>
-      <div><h4>3 · Art Works-Shop</h4><p>A local art supply and creative space. Worth checking for art materials, creative workshops, art-related local products and a way to learn about Dumaguete's artist community.</p></div>
+<div data-cat="food music"><h4>Daddy Don's Pizza</h4><p class="tags"><span class="tag" data-c="food">Restaurant · Pizza and indie gigs</span><span class="tag" data-c="music">Live music &amp; gigs</span></p><p>Hibbard Avenue in Tubod, next to the Total gas station. A casual pizza diner by day and a local hangout at night, with occasional live music and indie shows.</p></div>
+<div data-cat="food"><h4>Esturya</h4><p class="tags"><span class="tag" data-c="food">Restaurant · Italian-style, pizza and pasta</span></p><p>172 Hibbard Ave, about 0.4 miles from Silliman per a listing. Listings describe Italian, pizza, modern Filipino and Asian fusion dishes, and a reputation for its truffle pizza. The easy alternative to Daddy Don's.</p></div>
     </div>
-    <h3>Other art spaces to consider</h3>
-    <p>Optional extras, not mandatory stops. Pick whichever interests you most.</p>
-    <div class="places">
-      <div><h4>Gatxs Art Gallery</h4><p>A family-run gallery and framing shop that supports local artists and has hosted art exhibitions.</p></div>
-      <div><h4>Pinspired Art Gallery · The Henry Resort</h4><p>A contemporary Filipino art gallery and gallery shop. Look for rotating exhibitions, postcards and art souvenirs, original artworks and creative gifts from local artists. A good place for something more meaningful than a generic tourist souvenir.</p></div>
-      <div><h4>Adorno Galeria y Cafe</h4><p>An artsy café with a boutique gallery and souvenir space. Look for locally made crafts, accessories, small gifts, regional products, coffee, pastries and light meals. A good mix of art, shopping and café time.</p></div>
-      <div><h4>Olwen Digital Art / Galeria de Arte</h4><p>A listed local gallery with a digital-art focus. Its public exhibition arrangements are less clear, so contact them before making a special trip.</p></div>
-    </div>
-    <h3>Dinner at Daddy Don's Pizza</h3>
-    <p>A local pizza spot on Hibbard Avenue in Tubod, next to the Total gas station. It works as a casual pizza diner by day and a local hangout at night, with occasional live music and indie shows.</p>
-    <aside class="note"><b>Check first</b>The place you meant may be a different Papa Don's, and I found no pizzeria by that exact name in Dumaguete, so confirm before you commit. Daddy Don's hours differ between listings, so check its Facebook page the same day, and ask whether a gig is on if you want a quiet dinner. For pizza alternatives, Esturya (truffle pizza) and Neva's (wood-fired, with a budget Kuripot pizza) have strong local followings. For something quieter, Adorno, Sans Rival or another café works.</aside>
+    <aside class="note"><b>Check first</b>The place you meant may be a different Papa Don's, and no pizzeria by that exact name turned up in Dumaguete, so confirm before you commit. Daddy Don's hours differ between listings, and a past holiday post said it closed on 25 and 26 December and reopened on the 27th. Check its Facebook page the same day, and ask whether a gig is on if you want a quiet dinner. Neva's (wood-fired, with a budget Kuripot pizza) is another pizza option with a local following.</aside>
   </section>
 
   <section id="day-4">
-    <h2>Day 4 · Breakfast, pasalubong and departure</h2>
+    <h2>Day 4 · Tuesday 29 December · Hotel day, easy evening</h2>
+    <p class="theme">Nothing before late afternoon. You leave on Day 5, so this is the day to stay in, sleep in and go out once the heat drops.</p>
+    <ol class="sched">
+      <li class="free"><span class="t">Morning to 12:00 PM</span><span class="a">Sleep in. Breakfast wherever is closest, or at the hotel. Nothing planned.</span></li>
+      <li class="free"><span class="t">12:00–3:30 PM</span><span class="a">Light lunch near the hotel, then a long rest. Pool, nap, pack, read. This is the large block of free time.</span></li>
+      <li class="free"><span class="t">3:30–4:30 PM</span><span class="a">Optional coffee: L'Gazette (I could not confirm its location, so check the map first) or Sans Rival Cakes &amp; Pastries on San Jose Street.</span></li>
+      <li><span class="t">4:30–6:00 PM</span><span class="a">Optional art run south: Krash Studio and Astras Art Gallery. Skip it freely.<span class="go">Getting there: tricycle, roughly 10 to 15 minutes each way (estimate from your map). Ask the driver to wait or arrange a ride back. Message both first, because I found no hours.</span></span></li>
+      <li><span class="t">6:00–7:00 PM</span><span class="a">Stroll Rizal Boulevard and look in at Arté Café and Gallery, which a 2024 article places on the second floor above the Dekada restaurant.<span class="go">Getting there: walk from the hotel area (Zone A).</span></span></li>
+      <li><span class="t">7:00–8:30 PM</span><span class="a">Dinner at Dekada Negrense Resto on Rizal Boulevard, a short walk from the stroll</span></li>
+      <li class="free"><span class="t">8:30 PM onwards</span><span class="a">Last-night drinks: a chill bar such as Casablanca (see Evening bars), live music if something is on, or an early night before the departure</span></li>
+    </ol>
+    <div class="places">
+<div data-cat="space"><h4>Krash Studio</h4><p class="tags"><span class="tag" data-c="space">Art space &amp; workshop · Studio, details not confirmed</span></p><p>Shown on your map along Jose Romero Road, southwest of the center. I could not find an address, hours or what it shows, so message the studio before riding out.</p></div>
+<div data-cat="gallery"><h4>Astras Art Gallery</h4><p class="tags"><span class="tag" data-c="gallery">Art gallery · Details not confirmed</span></p><p>Shown on your map near Bajumpandan, well south of downtown. No address or hours turned up in my search, so confirm it is open to visitors before going. It pairs with Krash Studio, which is on the way.</p></div>
+<div data-cat="gallery cafe"><h4>Arté Café and Gallery</h4><p class="tags"><span class="tag" data-c="gallery">Art gallery · Café and gallery</span><span class="tag" data-c="cafe">Café &amp; bakery</span></p><p>A 2024 Philippine News Agency article places this café and gallery on the second floor of a family-owned building on Rizal Boulevard, above the Dekada Negros restaurant, with a focus on homegrown artists. Confirm it still operates and its hours.</p></div>
+<div data-cat="food"><h4>Dekada Negrense Resto</h4><p class="tags"><span class="tag" data-c="food">Restaurant · Negros-themed, menu not confirmed</span></p><p>On Rizal Boulevard, going by the same 2024 article (it says Dekada Negros, which is probably your Dekada). The name points to Negrense cooking, but I found no menu or hours, so check before you go.</p></div>
+<div data-cat="cafe"><h4>L'Gazette</h4><p class="tags"><span class="tag" data-c="cafe">Café &amp; bakery · Type and location not confirmed</span></p><p>No public listing turned up, so I cannot say where it is or what it serves. I kept it as an optional café slot. Send me its address and I will place it in the right zone.</p></div>
+    </div>
+    <aside class="note"><b>If you want it even lighter</b>Drop the art run and keep only the Rizal Boulevard evening: stroll, Dekada, one drink.</aside>
+  </section>
+
+  <section id="day-5">
+    <h2>Day 5 · Wednesday 30 December · Pasalubong and departure</h2>
     <p class="theme">No rushing. One last morning in Dumaguete.</p>
     <ol class="sched">
       <li><span class="t">7:30–9:00 AM</span><span class="a">Breakfast. Sans Rival Bistro for the full sit-down version, or a market stall for puto maya if you skipped it.</span></li>
       <li><span class="t">9:00–10:00 AM</span><span class="a">Buy pasalubong at Sans Rival Cakes &amp; Pastries (165 San Jose St)</span></li>
       <li class="free"><span class="t">10:00–11:00 AM</span><span class="a">Last coffee or downtown walk</span></li>
-      <li><span class="t">11:00 AM onwards</span><span class="a">Hotel check-out and departure</span></li>
+      <li><span class="t">11:00 AM onwards</span><span class="a">Hotel check-out and departure. Set the time from your flight or ferry.</span></li>
     </ol>
     <h3>Must-buy pasalubong</h3>
     <ul>
       <li>Silvanas, in butter or chocolate</li>
       <li>Sans Rival cake</li>
       <li>Local pastries and budbud kabog</li>
-      <li>Other local delicacies</li>
+      <li>Crafts and souvenirs from Subida or Pinspired, if you did not buy them on Day 3</li>
     </ul>
     <p>Buy chilled products closer to departure and ask about storage. Sans Rival's take-out counter is separate from the bistro, which keeps the queue moving, and the shop is described as walking distance from the port. Leave a buffer for your airport or port transfer, which sits outside the walkable core.</p>
+  </section>
+
+  <section id="makers">
+    <h2>Makers, communities and night markets</h2>
+    <p class="theme">Where Dumaguete's local makers and creative communities gather.</p>
+    <p>Cebu's Molave Community Marketplace is a Friday and Saturday creative market of makers, vintage sellers, street food and live music. Dumaguete has nothing the same size, and no big weekly Sunday market inside the city. These come closest.</p>
+    <h3>Closest to a community marketplace</h3>
+    <div class="places">
+      <div data-cat="space shop cafe"><h4>Arts + Design Collective (ADCD)</h4><p class="tags"><span class="tag" data-c="space">Art space &amp; workshop · Creative hub</span><span class="tag" data-c="shop">Art shop &amp; souvenirs</span><span class="tag" data-c="cafe">Café &amp; bakery</span></p><p>The nearest match to Molave: independent shops, studios and cafés sharing one old house and garden at 58 EJ Blanco Drive, Piapi. Thrift and vintage clothing, a bookshop, a refillery, a studio, two cafés and artist workshops are all under one roof and garden. It gets busy with creative events on weekends. Open Saturday 9 AM to 6 PM and closed Sunday, so it belongs on Day 1.</p></div>
+      <div data-cat="space shop"><h4>ADCD pop-ups and latag days</h4><p class="tags"><span class="tag" data-c="space">Art space &amp; workshop · Pop-ups</span><span class="tag" data-c="shop">Art shop &amp; souvenirs</span></p><p>ADCD's own site listed a Saturday "Latag Anywhere" in June 2024, an open-space day for all vendors, along with a workshop weekend and a pop-up tattoo bar. Ask whether anything similar falls on 26 December.</p></div>
+    </div>
+    <h3>Communities to follow</h3>
+    <div class="places">
+      <div data-cat="music space"><h4>Indievided Records</h4><p class="tags"><span class="tag" data-c="music">Live music &amp; gigs · Musicians' collective</span><span class="tag" data-c="space">Art space &amp; workshop</span></p><p>A community collective of Dumaguete artists and musicians, started in 2011 to give smaller acts places to play. It has run Indievided Nights, the annual RAYA battle of the bands, the Balak poetry get-together and the Techne student fashion showcase, at venues such as Silliman and Lighthouse Point Hotel. Its <a href="https://www.facebook.com/indievided">Facebook page</a> is the place to find gigs on your dates.</p></div>
+      <div data-cat="space music"><h4>Dumaguete Festival and Arts Society (DUFAS)</h4><p class="tags"><span class="tag" data-c="space">Art space &amp; workshop · Festival and arts group</span><span class="tag" data-c="music">Live music &amp; gigs</span></p><p>A local festival and arts group. Its <a href="https://www.facebook.com/p/Dumaguete-Festival-and-Arts-Society-DUFAS-100070330096401/">Facebook page</a> is worth checking for announcements during your stay.</p></div>
+    </div>
+    <h3>Night markets and Sunday options</h3>
+    <div class="places">
+      <div data-cat="street shop"><h4>Rizal Boulevard evening stalls</h4><p class="tags"><span class="tag" data-c="street">Street food &amp; markets · Night stalls</span><span class="tag" data-c="shop">Art shop &amp; souvenirs</span></p><p>From about 6 PM. Tempura and squid rolls, plus stalls with accessories, souvenirs and handmade crafts, and live performers on some evenings.</p></div>
+      <div data-cat="street"><h4>Katada Street night market</h4><p class="tags"><span class="tag" data-c="street">Street food &amp; markets · Night market</span></p><p>Across from the public market's painitan. The city government announced it as open daily from 6 PM to midnight in April 2024, so confirm it is still running. A good Sunday-night option.</p></div>
+      <div data-cat="street shop"><h4>Filinvest Malls Dumaguete bazaar</h4><p class="tags"><span class="tag" data-c="street">Street food &amp; markets · Sunday bazaar</span><span class="tag" data-c="shop">Art shop &amp; souvenirs</span></p><p>The closest thing to a mall-style Sunday market. It ran a Christmas bazaar every Sunday in December in 2024, so ask whether it repeats on 27 December.</p></div>
+      <div data-cat="street shop"><h4>Dumaguete Public Market</h4><p class="tags"><span class="tag" data-c="street">Street food &amp; markets · Fresh food and crafts</span><span class="tag" data-c="shop">Art shop &amp; souvenirs</span></p><p>Fresh food, dried fruit, native handicrafts and souvenir stalls, plus the painitan breakfast on Day 2.</p></div>
+    </div>
+    <aside class="note"><b>Sunday plan</b>Day 2 leaves a free window after lunch for the bazaar and an open evening for the boulevard stalls and the Katada Street night market.</aside>
+  </section>
+
+  <section id="bars">
+    <h2>Evening bars · chill or party</h2>
+    <p class="theme">Pick a chill bar or a party bar for the night, or skip drinks altogether.</p>
+    <p>Saturday 26 December (Day 1) is the natural party night, Sunday and Monday suit the chill bars, and Tuesday (Day 4) is a good last night for a quiet one. The guides don't name busy nights, and the day after Christmas may mean reduced hours, so check each bar's page that day. Hours and cover charges below come from guides that are a few years old.</p>
+    <h3>Chill bars</h3>
+    <div class="places">
+      <div data-cat="bar music"><h4>Hayahay Treehouse Bar &amp; View Deck</h4><p class="tags"><span class="tag" data-c="bar">Bar &amp; nightlife · Chill bar</span><span class="tag" data-c="music">Live music &amp; gigs</span></p><p>Flores Ave, Piapi (Escaño Beach). A treehouse bar on stilts over the water, with live bands and sea views. Listed daily 10 AM to 10 PM, so it closes early. Go before dark for the view. Some reviewers find it pricey.</p></div>
+      <div data-cat="bar"><h4>Casablanca</h4><p class="tags"><span class="tag" data-c="bar">Bar &amp; nightlife · Chill bar</span></p><p>Rizal Avenue, corner of Colon Extension, near the boulevard. One of the nicer places on the boulevard and described as perfect for a nightcap.</p></div>
+      <div data-cat="bar"><h4>Balay ni Lola Bar</h4><p class="tags"><span class="tag" data-c="bar">Bar &amp; nightlife · Chill bar</span></p><p>Central Dumaguete. Cozy and welcoming, popular with locals, with a wide drink selection. Hours are listed as 6 AM to 11 PM, and one guide says until 2 AM, so confirm.</p></div>
+      <div data-cat="bar"><h4>Negrense Microbrewery (The Henry)</h4><p class="tags"><span class="tag" data-c="bar">Bar &amp; nightlife · Chill, craft beer</span></p><p>A craft-beer venue inside The Henry on Hibbard Avenue, per a 2022 Inquirer article. It fits the Day 3 evening after pizza. Hours not confirmed.</p></div>
+      <div data-cat="bar"><h4>Solbar</h4><p class="tags"><span class="tag" data-c="bar">Bar &amp; nightlife · Chill, craft beer</span></p><p>A relaxed, backyard-style outdoor bar known for craft beer, food pairings and sunsets. Listed daily 2 PM to 10 PM. The guide gives no address, so check the map.</p></div>
+    </div>
+    <h3>Party bars</h3>
+    <div class="places">
+      <div data-cat="bar music"><h4>Why Not Disco</h4><p class="tags"><span class="tag" data-c="bar">Bar &amp; nightlife · Party bar</span><span class="tag" data-c="music">Live music &amp; gigs</span></p><p>70 Rizal Boulevard. A long-running party spot open since the 1970s, with disco lights, live music and a dance floor, plus karaoke and a game room. A 2022 guide says it opens at 9 PM. Another listing shows daytime hours, so confirm. One guide calls it affordable, with live music from reggae to rock classics.</p></div>
+      <div data-cat="bar"><h4>Tiki Bar</h4><p class="tags"><span class="tag" data-c="bar">Bar &amp; nightlife · Party bar</span></p><p>A high-energy party bar with DJs and live music and a young crowd, according to a 2022 guide, which puts it at Escaño Beach on Flores Avenue and cites a ₱100 door charge that includes a free drink. Another guide places it on Rizal Boulevard and calls it chill, so ask your hotel which vibe it has now.</p></div>
+      <div data-cat="bar"><h4>Mad Monkey Dumaguete</h4><p class="tags"><span class="tag" data-c="bar">Bar &amp; nightlife · Party, hostel bar</span></p><p>A hostel bar with a DJ, themed parties and poolside events, and a crowd of travelers. A short ride from Rizal Boulevard. Listed hours end around 10 to 11 PM, so it suits an earlier night.</p></div>
+      <div data-cat="bar food music"><h4>Cafe Racer Diner</h4><p class="tags"><span class="tag" data-c="bar">Bar &amp; nightlife · Diner with weekend bands</span><span class="tag" data-c="food">Restaurant</span><span class="tag" data-c="music">Live music &amp; gigs</span></p><p>Corner of Flores Avenue, across from Marina One. A diner by day, and local tips say bands play on weekends, so it's lively without being a club.</p></div>
+    </div>
+    <aside class="note"><b>Good to know</b>Try the local drinks, Tanduay rum and Red Horse beer. Dress up a little, and keep an eye on your belongings in crowded places. Daddy Don's on Day 3 also has live music and indie gigs on some nights.</aside>
   </section>
 
   <section id="food">
@@ -255,20 +415,34 @@ footer li{margin-bottom:.35rem}
       <li><label><input type="checkbox" data-k="f8"><span>Silvanas</span></label></li>
       <li><label><input type="checkbox" data-k="f9"><span>Sans Rival cake</span></label></li>
     </ul>
-    <h3>Restaurants and cafés</h3>
+    <h3>Restaurants</h3>
     <div class="places">
-      <div><h4>Sans Rival Bistro</h4><p>Signature desserts and sit-down dining on Rizal Boulevard.</p></div>
-      <div><h4>Sans Rival Cakes &amp; Pastries</h4><p>The bakery behind silvanas and the Sans Rival cake, on San Jose Street.</p></div>
-      <div><h4>Jo's Chicken Inatô</h4><p>Grilled chicken, kinilaw and local dining near Silliman.</p></div>
-      <div><h4>Qyosko</h4><p>Filipino comfort food and seafood on Rizal Boulevard.</p></div>
-      <div><h4>Esturya</h4><p>A varied menu near Silliman, known for its truffle pizza.</p></div>
-      <div><h4>Daddy Don's Pizza</h4><p>Pizza and a local music hangout on Hibbard Avenue, the tentative match for Papa Don's.</p></div>
-      <div><h4>Lantaw Native Restaurant</h4><p>Filipino dishes and seafood.</p></div>
-      <div><h4>Adorno Galeria y Cafe</h4><p>Crafts, coffee and pastries.</p></div>
-      <div><h4>Yvan Café</h4><p>Coffee and a café stop.</p></div>
-      <div><h4>The Green Room Matcha Bar</h4><p>Matcha and specialty drinks.</p></div>
-      <div><h4>Hayahay Treehouse Bar &amp; View Deck</h4><p>A sea-breeze deck in Piapi for early drinks. Some reviewers find it pricey.</p></div>
-      <div><h4>Bossing's Tempura</h4><p>A well-known local stop for Dumaguete-style tempura.</p></div>
+<div data-cat="food"><h4>Esturya</h4><p class="tags"><span class="tag" data-c="food">Restaurant · Italian-style, pizza</span></p><p>172 Hibbard Ave. Pizza and pasta, with modern Filipino and Asian dishes on the menu, per listings.</p></div>
+<div data-cat="food cafe"><h4>Palmitas Kitchen &amp; Bar</h4><p class="tags"><span class="tag" data-c="food">Restaurant · Filipino and pastries</span><span class="tag" data-c="cafe">Café &amp; bakery</span></p><p>32 Hibbard Ave. Open from 7 AM daily.</p></div>
+<div data-cat="food"><h4>The Flying Fish Hostel</h4><p class="tags"><span class="tag" data-c="food">Restaurant · Hostel restaurant, café and bar</span></p><p>32 Hibbard Ave. A listing names Nom (restaurant and bar) and a café on site, plus a 7 to 10 AM set breakfast.</p></div>
+<div data-cat="food"><h4>La Mensa Italian Chophouse</h4><p class="tags"><span class="tag" data-c="food">Restaurant · Italian steakhouse</span></p><p>EJ Blanco Drive, Piapi. Steaks and hand-stretched pizzas, per a food blog. Open Tuesday to Sunday from 6 PM.</p></div>
+<div data-cat="food"><h4>Dekada Negrense Resto</h4><p class="tags"><span class="tag" data-c="food">Restaurant · Negros-themed</span></p><p>Rizal Boulevard (per a 2024 article). Menu not confirmed.</p></div>
+<div data-cat="food cafe"><h4>Sans Rival Bistro</h4><p class="tags"><span class="tag" data-c="food">Restaurant · Sit-down dinner and desserts</span><span class="tag" data-c="cafe">Café &amp; bakery</span></p><p>Signature desserts and sit-down dining on Rizal Boulevard.</p></div>
+<div data-cat="food"><h4>Jo's Chicken Inatô</h4><p class="tags"><span class="tag" data-c="food">Restaurant · Grilled chicken</span></p><p>Grilled chicken, kinilaw and local dining near Silliman.</p></div>
+<div data-cat="food"><h4>Qyosko</h4><p class="tags"><span class="tag" data-c="food">Restaurant · Filipino and seafood</span></p><p>Filipino comfort food and seafood on Rizal Boulevard.</p></div>
+<div data-cat="food music"><h4>Daddy Don's Pizza</h4><p class="tags"><span class="tag" data-c="food">Restaurant · Pizza</span><span class="tag" data-c="music">Live music &amp; gigs</span></p><p>Pizza and a local music hangout on Hibbard Avenue, the tentative match for Papa Don's.</p></div>
+<div data-cat="food cafe"><h4>Bugtaw Restaurant and Cafe</h4><p class="tags"><span class="tag" data-c="food">Restaurant · World cuisine</span><span class="tag" data-c="cafe">Café &amp; bakery</span></p><p>A cozy restaurant and café in the Amigo area. Hours unconfirmed.</p></div>
+<div data-cat="food"><h4>Lantaw Native Restaurant</h4><p class="tags"><span class="tag" data-c="food">Restaurant · Filipino and seafood</span></p><p>Filipino dishes and seafood. I did not look up its location.</p></div>
+    </div>
+    <h3>Cafés and bakeries</h3>
+    <div class="places">
+<div data-cat="cafe food"><h4>Buglas Isla Cafe</h4><p class="tags"><span class="tag" data-c="cafe">Café &amp; bakery · Old-house café</span><span class="tag" data-c="food">Restaurant</span></p><p>E.J. Blanco Drive, Piapi, in a house moved from Bais and reassembled with Old World charm. A guide lists all-day breakfast, waffles, pancakes and smoothie bowls. Same building as La Mensa.</p></div>
+<div data-cat="cafe"><h4>Piapi Deli</h4><p class="tags"><span class="tag" data-c="cafe">Café &amp; bakery · Deli and bakery</span></p><p>Inside Hotel Dumaguete, Piapi. Baked goods, sandwiches, coffee, desserts, rice bowls and silog meals. Open daily 7 AM to 10 PM.</p></div>
+<div data-cat="cafe shop"><h4>Sans Rival Cakes &amp; Pastries</h4><p class="tags"><span class="tag" data-c="cafe">Café &amp; bakery · Silvanas and cakes</span><span class="tag" data-c="shop">Art shop &amp; souvenirs</span></p><p>The bakery behind silvanas and the Sans Rival cake, 165 San Jose Street.</p></div>
+<div data-cat="cafe"><h4>L'Gazette</h4><p class="tags"><span class="tag" data-c="cafe">Café &amp; bakery · Not confirmed</span></p><p>No public listing found. Type and location unconfirmed.</p></div>
+<div data-cat="cafe gallery shop"><h4>Adorno Galeria y Cafe</h4><p class="tags"><span class="tag" data-c="cafe">Café &amp; bakery · Café and boutique gallery</span><span class="tag" data-c="gallery">Art gallery</span><span class="tag" data-c="shop">Art shop &amp; souvenirs</span></p><p>Crafts, coffee and pastries.</p></div>
+<div data-cat="cafe"><h4>Yvan Café</h4><p class="tags"><span class="tag" data-c="cafe">Café &amp; bakery · Coffee</span></p><p>Coffee and a café stop.</p></div>
+<div data-cat="cafe"><h4>The Green Room Matcha Bar</h4><p class="tags"><span class="tag" data-c="cafe">Café &amp; bakery · Matcha</span></p><p>Matcha and specialty drinks.</p></div>
+<div data-cat="cafe space"><h4>Mr. Saigon</h4><p class="tags"><span class="tag" data-c="cafe">Café &amp; bakery · Sino-Vietnamese café</span><span class="tag" data-c="space">Art space &amp; workshop</span></p><p>Inside the Arts + Design Collective. Deaf servers.</p></div>
+    </div>
+    <h3>Street food</h3>
+    <div class="places">
+<div data-cat="street"><h4>Bossing's Tempura</h4><p class="tags"><span class="tag" data-c="street">Street food &amp; markets · Dumaguete-style tempura</span></p><p>A well-known local stop for Dumaguete-style tempura.</p></div>
     </div>
   </section>
 
@@ -276,12 +450,131 @@ footer li{margin-bottom:.35rem}
     <h2>Other local experiences</h2>
     <p class="theme">Optional additions if you have spare time.</p>
     <div class="places">
-      <div><h4>Chinese Bell Church</h4><p>A Chinese-inspired religious landmark with distinctive architecture.</p></div>
-      <div><h4>Pantawan People's Park</h4><p>An alternative waterfront stop for a casual walk.</p></div>
-      <div><h4>Sidlakang Negros Village</h4><p>A cultural complex with provincial pavilions and an event stage. Check whether its booths or activities are operating before you go, since it may be quiet outside special events.</p></div>
-      <div><h4>Claire Isabel McGill Luce Auditorium</h4><p>An important performing arts venue at Silliman University. Check its event calendar for concerts, plays, performances and other cultural programs during your visit.</p></div>
-      <div><h4>Dumaguete creative events</h4><p>Look for art exhibitions and openings, local artist gatherings, literary events, live indie music, workshops and pop-up markets. These can make a visit more interesting than touring permanent attractions alone.</p></div>
+      <div data-cat="museum"><h4>Chinese Bell Church</h4><p class="tags"><span class="tag" data-c="museum">Museum &amp; heritage · Landmark</span></p><p>A Chinese-inspired religious landmark with distinctive architecture.</p></div>
+      <div data-cat="park"><h4>Pantawan People's Park</h4><p class="tags"><span class="tag" data-c="park">Park &amp; waterfront · Waterfront walk</span></p><p>An alternative waterfront stop for a casual walk.</p></div>
+      <div data-cat="museum"><h4>Sidlakang Negros Village</h4><p class="tags"><span class="tag" data-c="museum">Museum &amp; heritage · Cultural complex</span></p><p>A cultural complex with provincial pavilions and an event stage. Check whether its booths or activities are operating before you go, since it may be quiet outside special events.</p></div>
+      <div data-cat="music"><h4>Claire Isabel McGill Luce Auditorium</h4><p class="tags"><span class="tag" data-c="music">Live music &amp; gigs · Performing arts venue</span></p><p>An important performing arts venue at Silliman University. Check its event calendar for concerts, plays, performances and other cultural programs during your visit.</p></div>
+      <div data-cat="space music"><h4>Dumaguete creative events</h4><p class="tags"><span class="tag" data-c="space">Art space &amp; workshop · Events</span><span class="tag" data-c="music">Live music &amp; gigs</span></p><p>Look for art exhibitions and openings, local artist gatherings, literary events, live indie music, workshops and pop-up markets. These can make a visit more interesting than touring permanent attractions alone.</p></div>
     </div>
+  </section>
+
+  <section id="directory">
+    <h2>All places by type</h2>
+    <p class="theme">Every place on this page, grouped by category and zone. Tap a category in the guide above to highlight it on the day pages as well.</p>
+    <h3><span class="tag" data-c="food">Restaurant</span></h3>
+    <ul class="dirlist">
+      <li data-cat="food"><span class="n">Esturya</span><span class="v">Italian-style, pizza and pasta<small>B · 172 Hibbard Ave · Day 3 (pizza alternative)</small></span></li>
+      <li data-cat="food cafe"><span class="n">Palmitas Kitchen &amp; Bar</span><span class="v">Filipino and pastries<small>B · 32 Hibbard Ave · Day 3 breakfast</small></span></li>
+      <li data-cat="food"><span class="n">The Flying Fish Hostel</span><span class="v">Hostel restaurant, café and bar<small>B · 32 Hibbard Ave · Day 3 breakfast</small></span></li>
+      <li data-cat="food"><span class="n">La Mensa Italian Chophouse</span><span class="v">Italian steakhouse and pizza<small>C · EJ Blanco Drive · Day 1 dinner</small></span></li>
+      <li data-cat="food"><span class="n">Dekada Negrense Resto</span><span class="v">Negros-themed, menu not confirmed<small>A · Rizal Boulevard · Day 4 dinner</small></span></li>
+      <li data-cat="food"><span class="n">Qyosko</span><span class="v">Filipino and seafood<small>A · Rizal Boulevard · Day 2 lunch</small></span></li>
+      <li data-cat="food cafe"><span class="n">Sans Rival Bistro</span><span class="v">Sit-down dinner and desserts<small>A · Rizal Boulevard · Day 2 dinner, Day 5</small></span></li>
+      <li data-cat="food"><span class="n">Jo's Chicken Inatô</span><span class="v">Grilled chicken<small>B · near Silliman · Day 3 lunch</small></span></li>
+      <li data-cat="food music"><span class="n">Daddy Don's Pizza</span><span class="v">Pizza, indie gigs<small>B · Hibbard Ave, Tubod · Day 3 dinner</small></span></li>
+      <li data-cat="food cafe"><span class="n">Bugtaw Restaurant and Cafe</span><span class="v">World cuisine<small>B? · Amigo area, unconfirmed · Day 3 swap</small></span></li>
+      <li data-cat="food cafe bar"><span class="n">The Henry's restaurants</span><span class="v">Brunch, Spanish, Filipino, coffee, craft beer<small>B · Hibbard Ave · Day 3 afternoon</small></span></li>
+      <li data-cat="food"><span class="n">Lantaw Native Restaurant</span><span class="v">Filipino and seafood<small>Location not checked · Optional</small></span></li>
+      <li data-cat="cafe food" class="also"><span class="n">Buglas Isla Cafe</span><span class="v">All-day breakfast, waffles, bakes<small>Also under Café &amp; bakery</small><small>C · EJ Blanco Drive · Day 1</small></span></li>
+      <li data-cat="bar food music" class="also"><span class="n">Cafe Racer Diner</span><span class="v">Diner, bands on weekends<small>Also under Bar &amp; nightlife</small><small>C · Flores Ave · Evening</small></span></li>
+    </ul>
+    <h3><span class="tag" data-c="cafe">Café &amp; bakery</span></h3>
+    <ul class="dirlist">
+      <li data-cat="food cafe" class="also"><span class="n">Palmitas Kitchen &amp; Bar</span><span class="v">Filipino and pastries<small>Also under Restaurant</small><small>B · 32 Hibbard Ave · Day 3 breakfast</small></span></li>
+      <li data-cat="food cafe" class="also"><span class="n">Sans Rival Bistro</span><span class="v">Sit-down dinner and desserts<small>Also under Restaurant</small><small>A · Rizal Boulevard · Day 2 dinner, Day 5</small></span></li>
+      <li data-cat="food cafe" class="also"><span class="n">Bugtaw Restaurant and Cafe</span><span class="v">World cuisine<small>Also under Restaurant</small><small>B? · Amigo area, unconfirmed · Day 3 swap</small></span></li>
+      <li data-cat="food cafe bar" class="also"><span class="n">The Henry's restaurants</span><span class="v">Brunch, Spanish, Filipino, coffee, craft beer<small>Also under Restaurant</small><small>B · Hibbard Ave · Day 3 afternoon</small></span></li>
+      <li data-cat="cafe food"><span class="n">Buglas Isla Cafe</span><span class="v">All-day breakfast, waffles, bakes<small>C · EJ Blanco Drive · Day 1</small></span></li>
+      <li data-cat="cafe"><span class="n">Piapi Deli</span><span class="v">Deli, pastries, rice bowls<small>C · Hotel Dumaguete, Piapi · Day 1 alternative</small></span></li>
+      <li data-cat="cafe shop"><span class="n">Sans Rival Cakes &amp; Pastries</span><span class="v">Silvanas and cakes<small>A · 165 San Jose St · Day 2, Day 4, Day 5</small></span></li>
+      <li data-cat="cafe"><span class="n">L'Gazette</span><span class="v">Type and location not confirmed<small>? · Day 4 optional</small></span></li>
+      <li data-cat="cafe gallery"><span class="n">Arté Café and Gallery</span><span class="v">Café above Dekada<small>A · Rizal Boulevard · Day 4</small></span></li>
+      <li data-cat="cafe space"><span class="n">Mr. Saigon</span><span class="v">Sino-Vietnamese café, deaf servers<small>C · inside ADCD · Day 1</small></span></li>
+      <li data-cat="cafe gallery shop"><span class="n">Adorno Galeria y Cafe</span><span class="v">Café with a boutique gallery<small>Location not checked · Optional</small></span></li>
+      <li data-cat="cafe"><span class="n">Yvan Café; The Green Room Matcha Bar</span><span class="v">Coffee and matcha<small>Location not checked · Optional</small></span></li>
+      <li data-cat="space shop cafe" class="also"><span class="n">Arts + Design Collective (ADCD)</span><span class="v">Creative hub, thrift, studios<small>Also under Art space &amp; workshop</small><small>C · 58 EJ Blanco Drive · Day 1</small></span></li>
+    </ul>
+    <h3><span class="tag" data-c="bar">Bar &amp; nightlife</span></h3>
+    <ul class="dirlist">
+      <li data-cat="food cafe bar" class="also"><span class="n">The Henry's restaurants</span><span class="v">Brunch, Spanish, Filipino, coffee, craft beer<small>Also under Restaurant</small><small>B · Hibbard Ave · Day 3 afternoon</small></span></li>
+      <li data-cat="bar music"><span class="n">Hayahay Treehouse Bar</span><span class="v">Chill, live bands, sea view<small>C · Flores Ave, Piapi · Evening</small></span></li>
+      <li data-cat="bar"><span class="n">Casablanca</span><span class="v">Chill nightcap<small>A · Rizal Ave · Evening, Day 4</small></span></li>
+      <li data-cat="bar"><span class="n">Balay ni Lola Bar</span><span class="v">Chill, central<small>A · Evening</small></span></li>
+      <li data-cat="bar"><span class="n">Solbar</span><span class="v">Chill, craft beer, backyard<small>Address not found · Evening</small></span></li>
+      <li data-cat="bar"><span class="n">Negrense Microbrewery</span><span class="v">Craft beer inside The Henry<small>B · Hibbard Ave · Day 3 evening</small></span></li>
+      <li data-cat="bar music"><span class="n">Why Not Disco</span><span class="v">Party, live music, karaoke<small>A · 70 Rizal Boulevard · Day 1 night</small></span></li>
+      <li data-cat="bar"><span class="n">Tiki Bar</span><span class="v">Party; guides disagree on vibe and place<small>Escaño Beach or Rizal Blvd · Evening</small></span></li>
+      <li data-cat="bar"><span class="n">Mad Monkey Dumaguete</span><span class="v">Party, hostel bar<small>Short ride from Rizal Blvd · Evening</small></span></li>
+      <li data-cat="bar food music"><span class="n">Cafe Racer Diner</span><span class="v">Diner, bands on weekends<small>C · Flores Ave · Evening</small></span></li>
+      <li data-cat="park street bar" class="also"><span class="n">Rizal Boulevard</span><span class="v">Waterfront promenade<small>Also under Park &amp; waterfront</small><small>A · Day 2, Day 4</small></span></li>
+    </ul>
+    <h3><span class="tag" data-c="street">Street food &amp; markets</span></h3>
+    <ul class="dirlist">
+      <li data-cat="street"><span class="n">Dumaguete Public Market painitan</span><span class="v">Breakfast kakanin and sikwate<small>A · Day 2 breakfast</small></span></li>
+      <li data-cat="street shop"><span class="n">Rizal Boulevard evening stalls</span><span class="v">Tempura, squid rolls, crafts<small>A · Day 2, Day 4</small></span></li>
+      <li data-cat="street"><span class="n">Katada Street night market</span><span class="v">Night market, from about 6 PM<small>A · Day 2 night</small></span></li>
+      <li data-cat="street shop"><span class="n">Filinvest Sunday bazaar</span><span class="v">Mall bazaar, if it repeats<small>Location not checked · Day 2 afternoon</small></span></li>
+      <li data-cat="street"><span class="n">Bossing's Tempura</span><span class="v">Dumaguete-style tempura<small>Location not checked · Optional</small></span></li>
+      <li data-cat="park street bar" class="also"><span class="n">Rizal Boulevard</span><span class="v">Waterfront promenade<small>Also under Park &amp; waterfront</small><small>A · Day 2, Day 4</small></span></li>
+    </ul>
+    <h3><span class="tag" data-c="gallery">Art gallery</span></h3>
+    <ul class="dirlist">
+      <li data-cat="cafe gallery" class="also"><span class="n">Arté Café and Gallery</span><span class="v">Café above Dekada<small>Also under Café &amp; bakery</small><small>A · Rizal Boulevard · Day 4</small></span></li>
+      <li data-cat="cafe gallery shop" class="also"><span class="n">Adorno Galeria y Cafe</span><span class="v">Café with a boutique gallery<small>Also under Café &amp; bakery</small><small>Location not checked · Optional</small></span></li>
+      <li data-cat="gallery shop"><span class="n">Pinspired Art Gallery</span><span class="v">Contemporary Filipino art, free<small>B · The Henry · Day 3</small></span></li>
+      <li data-cat="gallery"><span class="n">Ariniego Art Gallery</span><span class="v">University gallery<small>B · Silliman campus · Day 3</small></span></li>
+      <li data-cat="gallery"><span class="n">Mariyah Gallery</span><span class="v">Oldest gallery (1992); murals, terracotta, wood sculpture; by appointment<small>D · Bogo Junction, Larena Drive · Day 1 morning swap</small></span></li>
+      <li data-cat="gallery"><span class="n">Astras Art Gallery</span><span class="v">Details not confirmed<small>E · south, near Bajumpandan · Day 4 optional</small></span></li>
+      <li data-cat="gallery"><span class="n">Gatxs Art Gallery &amp; Framing Shop</span><span class="v">Gallery and framing<small>A · 6 San Jose St · Optional</small></span></li>
+      <li data-cat="gallery"><span class="n">Olwen Digital Art</span><span class="v">Digital art<small>Location not checked · Optional</small></span></li>
+      <li data-cat="gallery"><span class="n">Mugna Gallery</span><span class="v">Boutique gallery for established artists<small>Outside the city · Valencia · Not scheduled</small></span></li>
+    </ul>
+    <h3><span class="tag" data-c="space">Art space &amp; workshop</span></h3>
+    <ul class="dirlist">
+      <li data-cat="cafe space" class="also"><span class="n">Mr. Saigon</span><span class="v">Sino-Vietnamese café, deaf servers<small>Also under Café &amp; bakery</small><small>C · inside ADCD · Day 1</small></span></li>
+      <li data-cat="space shop cafe"><span class="n">Arts + Design Collective (ADCD)</span><span class="v">Creative hub, thrift, studios<small>C · 58 EJ Blanco Drive · Day 1</small></span></li>
+      <li data-cat="space"><span class="n">Art Workshop (inside ADCD)</span><span class="v">Painting and art workshops<small>C · inside ADCD · Day 1</small></span></li>
+      <li data-cat="space shop"><span class="n">Art Works-Shop</span><span class="v">Art supplies and workshops<small>Address not found · Day 1 swap</small></span></li>
+      <li data-cat="space"><span class="n">Krash Studio</span><span class="v">Studio, details not confirmed<small>E · Jose Romero Road · Day 4 optional</small></span></li>
+      <li data-cat="space music"><span class="n">DUFAS</span><span class="v">Festival and arts society<small>Online · Follow for events</small></span></li>
+      <li data-cat="music space" class="also"><span class="n">Indievided Records</span><span class="v">Musicians' collective, gigs<small>Also under Live music &amp; gigs</small><small>Online · Follow for gigs</small></span></li>
+    </ul>
+    <h3><span class="tag" data-c="shop">Art shop &amp; souvenirs</span></h3>
+    <ul class="dirlist">
+      <li data-cat="cafe shop" class="also"><span class="n">Sans Rival Cakes &amp; Pastries</span><span class="v">Silvanas and cakes<small>Also under Café &amp; bakery</small><small>A · 165 San Jose St · Day 2, Day 4, Day 5</small></span></li>
+      <li data-cat="cafe gallery shop" class="also"><span class="n">Adorno Galeria y Cafe</span><span class="v">Café with a boutique gallery<small>Also under Café &amp; bakery</small><small>Location not checked · Optional</small></span></li>
+      <li data-cat="street shop" class="also"><span class="n">Rizal Boulevard evening stalls</span><span class="v">Tempura, squid rolls, crafts<small>Also under Street food &amp; markets</small><small>A · Day 2, Day 4</small></span></li>
+      <li data-cat="street shop" class="also"><span class="n">Filinvest Sunday bazaar</span><span class="v">Mall bazaar, if it repeats<small>Also under Street food &amp; markets</small><small>Location not checked · Day 2 afternoon</small></span></li>
+      <li data-cat="gallery shop" class="also"><span class="n">Pinspired Art Gallery</span><span class="v">Contemporary Filipino art, free<small>Also under Art gallery</small><small>B · The Henry · Day 3</small></span></li>
+      <li data-cat="space shop cafe" class="also"><span class="n">Arts + Design Collective (ADCD)</span><span class="v">Creative hub, thrift, studios<small>Also under Art space &amp; workshop</small><small>C · 58 EJ Blanco Drive · Day 1</small></span></li>
+      <li data-cat="space shop" class="also"><span class="n">Art Works-Shop</span><span class="v">Art supplies and workshops<small>Also under Art space &amp; workshop</small><small>Address not found · Day 1 swap</small></span></li>
+      <li data-cat="shop"><span class="n">Libraria (inside ADCD)</span><span class="v">Bookshop: local authors, komiks<small>C · inside ADCD · Day 1</small></span></li>
+      <li data-cat="shop"><span class="n">Ritual (inside ADCD)</span><span class="v">Refillery; likely closed Saturday<small>C · inside ADCD · Day 1 if open</small></span></li>
+      <li data-cat="shop"><span class="n">Subida Souvenirs</span><span class="v">Local crafts; The Henry outlet<small>B · The Henry (main shop in Valencia) · Day 3</small></span></li>
+    </ul>
+    <h3><span class="tag" data-c="museum">Museum &amp; heritage</span></h3>
+    <ul class="dirlist">
+      <li data-cat="museum"><span class="n">Cathedral and Belfry</span><span class="v">Church and coral-stone bell tower<small>A · Perdices St · Day 2</small></span></li>
+      <li data-cat="museum"><span class="n">National Museum, Dumaguete</span><span class="v">Natural and cultural heritage<small>A · Day 2</small></span></li>
+      <li data-cat="museum"><span class="n">Silliman campus and Anthropology Museum</span><span class="v">University and artifacts<small>B · Silliman · Day 3</small></span></li>
+      <li data-cat="museum"><span class="n">Chinese Bell Church; Sidlakang Negros Village</span><span class="v">Landmarks<small>Location not checked · Optional</small></span></li>
+    </ul>
+    <h3><span class="tag" data-c="music">Live music &amp; gigs</span></h3>
+    <ul class="dirlist">
+      <li data-cat="food music" class="also"><span class="n">Daddy Don's Pizza</span><span class="v">Pizza, indie gigs<small>Also under Restaurant</small><small>B · Hibbard Ave, Tubod · Day 3 dinner</small></span></li>
+      <li data-cat="bar music" class="also"><span class="n">Hayahay Treehouse Bar</span><span class="v">Chill, live bands, sea view<small>Also under Bar &amp; nightlife</small><small>C · Flores Ave, Piapi · Evening</small></span></li>
+      <li data-cat="bar music" class="also"><span class="n">Why Not Disco</span><span class="v">Party, live music, karaoke<small>Also under Bar &amp; nightlife</small><small>A · 70 Rizal Boulevard · Day 1 night</small></span></li>
+      <li data-cat="bar food music" class="also"><span class="n">Cafe Racer Diner</span><span class="v">Diner, bands on weekends<small>Also under Bar &amp; nightlife</small><small>C · Flores Ave · Evening</small></span></li>
+      <li data-cat="space music" class="also"><span class="n">DUFAS</span><span class="v">Festival and arts society<small>Also under Art space &amp; workshop</small><small>Online · Follow for events</small></span></li>
+      <li data-cat="music space"><span class="n">Indievided Records</span><span class="v">Musicians' collective, gigs<small>Online · Follow for gigs</small></span></li>
+      <li data-cat="music"><span class="n">Luce Auditorium</span><span class="v">Performing arts venue at Silliman<small>B · Silliman · Check calendar</small></span></li>
+    </ul>
+    <h3><span class="tag" data-c="park">Park &amp; waterfront</span></h3>
+    <ul class="dirlist">
+      <li data-cat="park street bar"><span class="n">Rizal Boulevard</span><span class="v">Waterfront promenade<small>A · Day 2, Day 4</small></span></li>
+      <li data-cat="park"><span class="n">Quezon Park</span><span class="v">Free public park<small>A · Perdices St · Day 2</small></span></li>
+      <li data-cat="park"><span class="n">Pantawan People's Park</span><span class="v">Waterfront walk<small>Location not checked · Optional</small></span></li>
+    </ul>
   </section>
 
   <section id="practical">
@@ -291,58 +584,126 @@ footer li{margin-bottom:.35rem}
     <h3>Getting around</h3>
     <ul>
       <li>Walking works for the downtown attractions.</li>
-      <li>Use tricycles for galleries and destinations farther from the hotel.</li>
+      <li>Walk inside a zone and ride between zones. Piapi (Zone C), Mariyah Gallery (D) and the Krash Studio and Astras run (E) are the real tricycle trips. See Zones and walking times for estimates.</li>
       <li>Group nearby attractions together to avoid backtracking.</li>
       <li>Ask the hotel to help arrange transportation when needed.</li>
     </ul>
     <h3>Things to remember</h3>
     <ul>
       <li>Confirm gallery and museum operating hours, and check current exhibitions before visiting galleries.</li>
+      <li>Expect reduced hours on 26 December, the day after Christmas.</li>
       <li>Ask about university visitor access at Silliman.</li>
       <li>Reserve free time for unexpected discoveries.</li>
       <li>Don't try to visit every gallery if you're already tired.</li>
       <li>Bring cash for markets and smaller local establishments.</li>
     </ul>
     <h3>The five experiences not to miss</h3>
-    <p>If you need to simplify the itinerary, prioritize these.</p>
+    <p>If you need to simplify the itinerary, prioritize these, listed from nearest the hotel outward.</p>
     <ol class="top5">
-      <li><div><strong>Rizal Boulevard in the evening</strong> <span>The city's atmosphere.</span></div></li>
-      <li><div><strong>Painitan breakfast</strong> <span>Local food and everyday culture.</span></div></li>
-      <li><div><strong>Silliman University and Ariniego Art Gallery</strong> <span>History and university arts.</span></div></li>
-      <li><div><strong>Arts + Design Collective and Mariyah Gallery</strong> <span>Independent creative culture.</span></div></li>
-      <li><div><strong>Adorno and Pinspired</strong> <span>Locally made products, art and souvenirs.</span></div></li>
+      <li><div><strong>Rizal Boulevard in the evening</strong> <span>Zone A. The city's atmosphere, with Dekada and Arté on the strip.</span></div></li>
+      <li><div><strong>Painitan breakfast</strong> <span>Zone A. Local food and everyday culture.</span></div></li>
+      <li><div><strong>The Henry with Pinspired and Subida</strong> <span>Zone B. Art, locally made products and a craft beer, all inside one gate.</span></div></li>
+      <li><div><strong>Silliman University and Ariniego Art Gallery</strong> <span>Zone B. History and university arts.</span></div></li>
+      <li><div><strong>Arts + Design Collective, Buglas Isla Cafe and La Mensa</strong> <span>Zone C. Independent creative culture and a good dinner on one road.</span></div></li>
     </ol>
     <p style="margin-top:1rem">The overall goal is to experience Dumaguete as a small, creative university city: enjoy the food, explore the art community, discover local products, walk the boulevard and leave enough time to do absolutely nothing. This is a suggested plan, not a fixed schedule, so swap or skip activities depending on opening hours, weather and how you feel.</p>
   </section>
 
   <section id="before">
     <h2>Before you go</h2>
-    <p class="theme">Hours change. Confirm these first. Ticks are saved in this browser only.</p>
+    <p class="theme">Hours change, and the holidays change them more. Confirm these first. Ticks are saved in this browser only.</p>
     <ul class="todo">
-      <li><label><input type="checkbox" data-k="b1"><span>Contact Mariyah Gallery about visiting hours or an appointment.</span></label></li>
-      <li><label><input type="checkbox" data-k="b2"><span>Check Daddy Don's Facebook page for that day's hours and any gig, and confirm it is the pizza place you meant.</span></label></li>
-      <li><label><input type="checkbox" data-k="b3"><span>Ask Silliman about visitor access and Ariniego Art Gallery hours.</span></label></li>
-      <li><label><input type="checkbox" data-k="b4"><span>Confirm opening days and hours for the National Museum and the Anthropology Museum.</span></label></li>
-      <li><label><input type="checkbox" data-k="b5"><span>Confirm hours for Arts + Design Collective and Art Works-Shop.</span></label></li>
-      <li><label><input type="checkbox" data-k="b6"><span>Check the walking distance from your hotel to each stop on a map.</span></label></li>
+      <li><label><input type="checkbox" data-k="b1"><span>Look through the public pages below for posts about art or creative events on Saturday 26 December.</span></label></li>
+      <li><label><input type="checkbox" data-k="b2"><span>Confirm the Arts + Design Collective's Saturday hours and which of its shops and studios are open.</span></label></li>
+      <li><label><input type="checkbox" data-k="b3"><span>Contact Mariyah Gallery about visiting hours or an appointment, phone (035) 225 1687 per a directory listing.</span></label></li>
+      <li><label><input type="checkbox" data-k="b4"><span>Confirm Pinspired's holiday hours and its current exhibit.</span></label></li>
+      <li><label><input type="checkbox" data-k="b5"><span>Check Daddy Don's Facebook page for its hours on 28 December and any gig, and confirm it is the pizza place you meant.</span></label></li>
+      <li><label><input type="checkbox" data-k="b6"><span>Ask Silliman about visitor access and Ariniego Art Gallery hours on 28 December.</span></label></li>
+      <li><label><input type="checkbox" data-k="b7"><span>Confirm Sunday hours for the National Museum, and the Cathedral's Mass schedule for 27 December.</span></label></li>
+      <li><label><input type="checkbox" data-k="b8"><span>Check the walking distance from your hotel to each stop on a map.</span></label></li>
+      <li><label><input type="checkbox" data-k="b9"><span>Confirm Bugtaw's opening hours and location, since neither could be verified.</span></label></li>
+      <li><label><input type="checkbox" data-k="b10"><span>Confirm hours and any cover charge for the bars you pick, especially Why Not and Tiki Bar on Saturday 26 December.</span></label></li>
+      <li><label><input type="checkbox" data-k="b11"><span>Ask the Arts + Design Collective whether a latag or pop-up market falls on Saturday 26 December.</span></label></li>
+      <li><label><input type="checkbox" data-k="b12"><span>Check whether the Katada Street night market and the Filinvest Sunday bazaar are running on 27 December.</span></label></li>
+      <li><label><input type="checkbox" data-k="b13"><span>Message Krash Studio and Astras Art Gallery for hours and addresses before the Day 4 art run.</span></label></li>
+      <li><label><input type="checkbox" data-k="b14"><span>Confirm where L'Gazette is and what it serves.</span></label></li>
+      <li><label><input type="checkbox" data-k="b15"><span>Confirm that Arté Café and Gallery and Dekada are still operating on Rizal Boulevard, and their hours.</span></label></li>
+      <li><label><input type="checkbox" data-k="b16"><span>Check whether the Subida Souvenirs outlet at The Henry is still open.</span></label></li>
+      <li><label><input type="checkbox" data-k="b17"><span>Ask La Mensa about a reservation and holiday hours for the night of 26 December.</span></label></li>
+      <li><label><input type="checkbox" data-k="b18"><span>Ask The Flying Fish Hostel what its restaurant serves and whether it takes non-guests for breakfast.</span></label></li>
+    </ul>
+    <h3>Public pages to check for 26 December</h3>
+    <ul>
+      <li><a href="https://www.instagram.com/adcdumaguete/">Arts &amp; Design Collective Dumaguete on Instagram</a></li>
+      <li><a href="https://www.instagram.com/dgteartscene/">Dumaguete Art Scene on Instagram</a></li>
+      <li><a href="https://www.facebook.com/MariyahGallery/">Mariyah Gallery on Facebook</a></li>
+      <li><a href="https://www.facebook.com/ArtDumaguete">Art Works Shop on Facebook</a></li>
+      <li><a href="https://www.facebook.com/TheAriniegoArtGallery/">The Ariniego Art Gallery on Facebook</a></li>
+      <li><a href="https://www.facebook.com/pinspired.art/">Pinspired Art Souvenirs on Facebook</a></li>
+      <li><a href="https://www.facebook.com/gatxsartsandframings/">GATXS Art Gallery &amp; Framing Shop on Facebook</a></li>
+      <li><a href="https://www.facebook.com/p/Dumaguete-Festival-and-Arts-Society-DUFAS-100070330096401/">Dumaguete Festival and Arts Society (DUFAS) on Facebook</a></li>
     </ul>
   </section>
 
   <footer>
-    <p>Compiled in December 2026 from public listings and local-tip pages. Hours, prices and exhibitions change, so treat every time as approximate.</p>
+    <p>Compiled in December 2026 from public listings and each venue's own website. Hours, prices and exhibitions change, so treat every time as approximate.</p>
     <ul>
+      <li><a href="https://adcdumaguete.com/">Arts + Design Collective Dumaguete: hours and tenants</a></li>
+      <li><a href="https://pinspired.ph/pages/art-gallery-and-gallery-shop">Pinspired art gallery and gallery shop</a></li>
       <li><a href="https://www.traveloka.com/en-ph/explore/destination/dumaguete-things-to-do/63727">Traveloka: things to do in Dumaguete</a></li>
       <li><a href="https://klook.com/amp/city/148-dumaguete">Klook: Dumaguete guide</a></li>
       <li><a href="https://www.airbnb.com/things-to-do/places/2091417">Airbnb local tips: Sans Rival</a></li>
       <li><a href="https://www.facebook.com/Daddy-Dons-Pizza-Dumaguete-477010696066295/">Daddy Don's Pizza on Facebook</a></li>
-      <li><a href="https://pinspired.ph/pages/art-gallery-and-gallery-shop">Pinspired art gallery and gallery shop</a></li>
       <li><a href="https://mirror.pia.gov.ph/news/2022/12/03/natl-museum-opens-16th-branch-in-dgte">PIA: National Museum opens its Dumaguete branch</a></li>
       <li><a href="https://www.philstar.com/headlines/2025/01/01/2411176/national-museums-now-open-daily-starting-2025">Philstar: national museums open daily from 2025</a></li>
+      <li><a href="https://cebudailynews.inquirer.net/606218/filinvest-malls-dumaguete-officially-lights-up-the-holidays-with-paskong-pinoy">Cebu Daily News: Filinvest Malls Dumaguete holidays (2024)</a></li>
+      <li><a href="https://www.facebook.com/Bugtaw-114561667390763/">Bugtaw on Facebook</a></li>
+      <li><a href="https://www.tiktok.com/@ea.travelogue/video/7534297583192132872">TikTok: Bugtaw Café traveler video</a></li>
+      <li><a href="https://madmonkeyhostels.com/nightlife-in-dumaguete-a-guide">Mad Monkey: nightlife in Dumaguete (hostel brand)</a></li>
+      <li><a href="https://madmonkeyhostels.com/h2o_blog/top-8-backpacker-bars-in-dumaguete">Mad Monkey: top 8 backpacker bars in Dumaguete</a></li>
+      <li><a href="https://www.camella.com.ph/?p=82179">Camella: nightlife in Negros Oriental (2022)</a></li>
+      <li><a href="https://adcdumaguete.com/about-us/">Arts + Design Collective Dumaguete: about us</a></li>
+      <li><a href="https://thearchipelagopress.com/discovering-adcd-arts-and-design-collective-dumaguete/">The Archipelago Press: discovering ADCD</a></li>
+      <li><a href="https://coast2coast.ph/2024/12/27/indievided-records-bringing-together-dumaguetes-music-scene-through-collaboration-creativity-and-community/">Coast2Coast: Indievided Records</a></li>
+      <li><a href="https://keeta.ph/why-molave-community-marketplace-should-be-in-your-next-weekend-plan">Keeta: Molave Community Marketplace</a></li>
+      <li><a href="https://www.negrosseasonofculture.com/2025/05/buglas-isla-cafe-taste-of-past.html">Negros Season of Culture: Buglas Isla Cafe</a></li>
+      <li><a href="https://madmonkeyhostels.com/h2o_blog/where-to-eat-in-dumaguete-top-10-restaurants">Mad Monkey: where to eat in Dumaguete (La Mensa, Buglas Isla, Piapi Deli)</a></li>
+      <li><a href="https://wanderlog.com/place/details/10163497">Wanderlog: Palmitas Kitchen &amp; Bar</a></li>
+      <li><a href="https://wanderlog.com/place/details/10163488/piapi-deli">Wanderlog: Piapi Deli</a></li>
+      <li><a href="https://wanderlog.com/list/geoCategory/198029/restaurants">Wanderlog: Dumaguete restaurants (Esturya, Buglas Isla Cafe)</a></li>
+      <li><a href="https://www.trip.com/hotels/dumaguete-hotel-detail-6315928/the-flying-fish-hostel-dumaguete-city/">Trip.com: The Flying Fish Hostel</a></li>
+      <li><a href="https://business.inquirer.net/?p=372684">Inquirer Business: The Henry in Dumaguete (2022)</a></li>
+      <li><a href="https://alpha.pna.gov.ph/articles/1219021">Philippine News Agency: local gallery for homegrown artists (Arté, 2024)</a></li>
+      <li><a href="https://buy.addagio.io/v/mariyah-gallery-dumaguete">Addagio: Mariyah Gallery</a></li>
+      <li><a href="https://www.rappler.com/life-and-style/travel/125130-dumaguete-art-travel-silliman-university-beaches/">Rappler: Dumaguete art travel (2016)</a></li>
+      <li><a href="https://wanderlog.com/place/details/6286784/mugna-gallery">Wanderlog: Mugna Gallery (Valencia)</a></li>
+      <li><a href="https://dumaguetecity.gov.ph/">Dumaguete City government news (April 2024 post on the Katada Street night market)</a></li>
     </ul>
   </footer>
 </div>
 
 <script>
+(function () {
+  var btns = document.querySelectorAll(".legend button[data-c]");
+  var items = document.querySelectorAll("[data-cat]");
+  var status = document.getElementById("filter-status");
+  function apply(c, label) {
+    items.forEach(function (el) {
+      var m = !c || (" " + el.getAttribute("data-cat") + " ").indexOf(" " + c + " ") > -1;
+      el.classList.toggle("dim", !m);
+    });
+    btns.forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-c") === c)); });
+    status.textContent = c ? "Highlighting: " + label + ". Everything else is faded." : "Showing everything.";
+  }
+  btns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var on = b.getAttribute("aria-pressed") === "true";
+      if (on) apply(null, ""); else apply(b.getAttribute("data-c"), b.textContent);
+    });
+  });
+  var clr = document.querySelector(".legend .clear");
+  if (clr) clr.addEventListener("click", function () { apply(null, ""); });
+})();
 (function () {
   var KEY = "dumaguete-slow-trip-checks";
   var boxes = document.querySelectorAll("input[data-k]");
@@ -357,5 +718,5 @@ footer li{margin-bottom:.35rem}
   });
 })();
 </script>
-
+</body></html>
 </body></html>
